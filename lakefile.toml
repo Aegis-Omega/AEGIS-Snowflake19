@@ -32,6 +32,23 @@ moreLeanArgs = ["--trust=0", "-j1", "--tstack=400000", "-DautoImplicit=false", "
 [[lean_lib]]
 name = "AegisTransfer"
 roots = [
+  "AegisTransfer.Rank.Certificate",
+  "AegisTransfer.Rank.Diagonal",
+  "AegisTransfer.Rank.Kernel",
+  "AegisTransfer.Rank.Inertia",
+  "AegisTransfer.Rank.Reference",
+  "AegisTransfer.Rank.Sharp",
+  "AegisTransfer.Rank.PositivePair",
+  "AegisTransfer.Rank.Conditional",
+  "AegisTransfer.Rank.Flag",
+  "AegisTransfer.Rank.Criterion",
+  "AegisTransfer.Rank.Trace",
+  "AegisTransfer.Rank.TraceRow",
+  "AegisTransfer.Rank.Signed",
+  "AegisTransfer.Rank.BuildPair",
+  "AegisTransfer.Rank.OnStates",
+  "AegisTransfer.Rank.Compression",
+  "AegisTransfer.Rank.AllRanks",
   "AegisTransfer.Geometry",
   "AegisTransfer.Walsh",
   "AegisTransfer.Rigidity",
@@ -161,7 +178,13 @@ roots = [
   "SnowflakeStatement.Observation",
   "SnowflakeStatement.Erasures",
   "SnowflakeStatement.Tests",
-  "SnowflakeStatement.Profiles"
+  "SnowflakeStatement.Profiles",
+  "SnowflakeStatement.Raw",
+  "SnowflakeStatement.Binary",
+  "SnowflakeStatement.Reference",
+  "SnowflakeStatement.Counts",
+  "SnowflakeStatement.Mixed",
+  "SnowflakeStatement.AllRanks"
 ]
 moreLeanArgs = ["--trust=0", "-j1", "--tstack=320000", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-DwarningAsError=true"]
 

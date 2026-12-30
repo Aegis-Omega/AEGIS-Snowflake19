@@ -7,7 +7,11 @@
     "AegisSubmission.erasure_spectrum",
     "AegisSubmission.universal_contrast",
     "AegisSubmission.calibration",
-    "AegisSubmission.joint_profiles"
+    "AegisSubmission.joint_profiles",
+    "AegisSubmission.physical_tests",
+    "AegisSubmission.signed_rank_test",
+    "AegisSubmission.rank_five_boundary",
+    "AegisSubmission.prime_rank_transfer"
   ],
   "definition_names": [],
   "permitted_axioms": [

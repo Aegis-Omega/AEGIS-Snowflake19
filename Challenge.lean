@@ -3,10 +3,10 @@ Copyright 2026 AEGIS Ω contributors. Licensed under the Apache License, Version
 This selection preserves the credits and licenses in NOTICE and LICENSE.
 -/
 module
-public import SnowflakeStatement.Profiles
+public import SnowflakeStatement.AllRanks
 
-/-! # Six challenges in arithmetic synthesis, erasure geometry and joint-state recovery
-The nine SnowflakeStatement files contain only the definitions needed by the
+/-! # Ten challenges in arithmetic synthesis, erasure geometry and joint-state recovery
+The SnowflakeStatement files contain only the definitions needed by the
 statements. They depend on Mathlib and are disjoint from the proof modules.
 -/
 
@@ -123,6 +123,75 @@ theorem joint_profiles (M : Finset H) (hm : Separates M) :
     ∃ (P : Finset H) (w : H → H → ℂ), ProfileFrame M P w ∧ P.card ≤ 19 ∧
       (∀ T, Detects M T ↔ Resolves M P w T) ∧
       ∀ c : ℝ, c ≠ 0 → (Regular M c ↔ Resolves M P w (walk c 6)) := by
+  sorry
+
+open AegisOmega.Transfer.PhysicalCriterion AegisOmega.Transfer.RankScreen
+open AegisOmega.Transfer.Resonance AegisOmega.Transfer.Resonance.RankFive
+
+/-- Three experiments on the same profiles. The exceptional set for normalized
+reference-free measurements equals that for raw measurements with one extra bit. -/
+theorem physical_tests (M : Finset H) (hm : Separates M) :
+    (∃ (P : Finset H) (w : H → H → ℂ), ProfileFrame M P w ∧ P.card ≤ 19 ∧
+      ∀ c : ℝ, 0 < c → c ≤ 1 →
+        (conditioned M c ↔ Resolves M P w (walk c 6)) ∧
+        (rawBit M c ↔ Resolves M P w (walk c 6)) ∧
+        ((¬Collision thin true M c) ↔ traced M P w (walk c 6))) ∧
+    (∃ E : Finset ℝ, E.card ≤ 42 ∧ (683/2048:ℝ) ∉ E ∧ (M.card ≤ 21 → E = ∅) ∧
+      (∀ c ∈ E, IsAlgebraic ℤ c) ∧
+      (∀ c, c ∈ E ↔ 0 < c ∧ c ≤ 1 ∧ ¬conditioned M c) ∧
+      ∀ c, c ∈ E ↔ 0 < c ∧ c ≤ 1 ∧ ¬rawBit M c) := by
+  sorry
+
+/-- For each separating set of retained signals a single profile frame tests
+all contrast and rank parameters, with unrestricted finite reference dimension. -/
+theorem signed_rank_test.{u} (M : Finset H) (hm : Separates M) :
+    ∃ (P : Finset H) (w : H → H → ℂ), ProfileFrame M P w ∧ P.card ≤ 19 ∧
+      ∀ c : ℝ, 0 < c → c ≤ 1 → ∀ r k : ℕ,
+        (onStates M c r k true ↔ screen M P w c r k true) ∧
+        (∀ (D : Type u) [Fintype D] [DecidableEq D] [Nonempty D],
+          withRef D M c r k ↔ screen M P w c r k false) := by
+  sorry
+
+/-- At the resonant contrast, a rank-four input is unique against every
+physical competitor. Rank-five inputs already admit an exact collision. -/
+theorem rank_five_boundary.{u} :
+    lost.card = 44 ∧ Separates lost ∧
+    (∀ (D : Type u) [Fintype D] [DecidableEq D] (X Y : Joint D),
+      X.PosSemidef → Y.PosSemidef → X.trace = 1 → Y.trace = 1 →
+        (normalized (reading true lost X (1/3)) = normalized (reading true lost Y (1/3)) ↔
+          reading true lost X (1/3) = reading true lost Y (1/3)) ∧
+        (X.rank ≤ 4 → normalized (reading true lost X (1/3)) =
+          normalized (reading true lost Y (1/3)) → X = Y)) ∧
+    ∃ X Y : Joint Unit, X.PosSemidef ∧ Y.PosSemidef ∧ X.trace = 1 ∧ Y.trace = 1 ∧
+      X.rank = 5 ∧ Y.rank = 5 ∧ X ≠ Y ∧
+      reading true lost X (1/3) = reading true lost Y (1/3) ∧
+      normalized (reading true lost X (1/3)) = normalized (reading true lost Y (1/3)) := by
+  sorry
+
+/-- Prime laws are fixed for all tests. The profiles depend only on the
+erasure mask. A rank of 19 in the criterion releases that rank restriction. -/
+theorem prime_rank_transfer.{u} :
+    ∃ (P : Finset H → Finset H) (w : Finset H → H → H → ℂ),
+      (∀ M, Separates M → ProfileFrame M (P M) (w M) ∧ (P M).card ≤ 19) ∧
+      ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, ∀ᶠ U : ℕ in atTop,
+      ∃ T : Finset ℕ, T ⊆ fullWindow ε U ∧
+        (49/100:ℝ) * (fullWindow ε U).card < (T.card:ℝ) ∧
+        (∀ d ∈ T, d.Prime ∧ U < d ∧ (d:ℝ) ≤ (U:ℝ)^(2+ε) ∧ d % 18480 = 9239) ∧
+        ∀ (D : Type u) [Fintype D] [DecidableEq D] [Nonempty D] (F : Finset ℕ),
+          (F.card:ℝ) ≤ (49/100) * (fullWindow ε U).card →
+        ∀ p₀ : Pick n,
+        let State := {ρ : Joint D // ρ.PosSemidef ∧ ρ.trace = 1}
+        ∃ a : State → PairLaws D,
+          let Y := fun ρ : State =>
+            let C := raw (T \ F) (a ρ) n p₀ ∅
+            C * Cᴴ
+          (∀ ρ : State, (∀ b i j, legal (T \ F) (witnessCount ε U - F.card) (a ρ b i j)) ∧
+            Y ρ = encodeJoint thin ∅ ρ.val) ∧
+          ∀ M, Separates M → ∀ c : ℝ, 0 < c → c ≤ 1 → ∀ r k : ℕ,
+            screen M (P M) (w M) c r k false ↔
+              ∀ ρ σ : State, min ρ.val.rank 19 ≤ r → min σ.val.rank 19 ≤ k →
+                normalized (receive true M c (Y ρ)) =
+                  normalized (receive true M c (Y σ)) → ρ.val = σ.val := by
   sorry
 
 end AegisSubmission

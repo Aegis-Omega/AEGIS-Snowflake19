@@ -24,7 +24,7 @@
 \fancyfoot[L]{\sffamily\footnotesize\color{Quiet}Tarik Skalić \hspace{3mm}·\hspace{3mm} December 2026 \hspace{3mm}·\hspace{3mm} Working paper}
 \fancyfoot[R]{\sffamily\small\bfseries\color{Sea}\thepage}
 \renewcommand{\headrule}{\color{Rule}\hrule height .5pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{4.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\linespread{1.025}
 \setlength{\emergencystretch}{14pt}
 \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
 \setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
@@ -54,7 +54,7 @@
 \vspace{2mm}{\sffamily\large\color{Sea}Tarik Skalić\par}
 {\sffamily\small\color{Quiet}AEGIS Ω \quad·\quad Research manuscript with formal proofs in Lean 4\par}
 \head{Abstract}
-When does a set of surviving sensors determine a quantum state exactly when it determines a scalar signal? We study a $64\times19$ real Walsh frame whose column labels come from doubling modulo 19. Two channels have identical output populations before erasure and can differ on coherences. For the second channel, even a full-rank scalar measurement can lose a state at contrast $1/3$.
+When does a set of surviving sensors determine a quantum state exactly when it determines a scalar signal? We study a $64\times19$ real Walsh frame whose labels record two carries along a rotation modulo 19. Two channels have identical output populations before erasure and can differ on coherences. For the second channel, even a full-rank scalar measurement can lose a state at contrast $1/3$.
 \note{\textbf{One contrast for every mask.} Set $\cc=683/2048$. For either channel, a survivor set recovers the state at $\cc$ if and only if its restricted Walsh matrix has rank 19. The positive direction holds after conditioning on survival and with any finite reference system.}
 The guarantee at $\cc$ follows from an integral determinant, a factor $2^{30}$ forced by the Walsh labels, and the squarefree divisor $1365$ of $2048-683$. For each separating mask at most 42 contrasts in $(0,1]$ fail the full linear rank test. A concrete pair of states shows why exact recovery and accurate recovery require different estimates.
 
@@ -64,11 +64,12 @@ The guarantee at $\cc$ follows from an integral determinant, a factor $2^{30}$ f
 \cv{Prime synthesis} & A common prime set admits 49\% deletion relative to the full window. The state can then be encoded before any sensor mask or channel is specified.\\
 \cv{Erasure geometry} & A nonzero frame word has support at least 16. The next possible size is 20. All failing masks through size 19 are counted exactly.\\
 \cv{Single profiles} & We characterize the masks for which individual square profiles test every homogeneous diagonal operation. The uniform cutoff of 21 is sharp for this class.\\
+\cv{Rank threshold} & At most 19 real coordinates test two arbitrary rank bounds. A separating example recovers every state of rank at most four but admits a collision of two rank-five states.\\
 \cv{Calibration} & Four distinct positive settings suffice for raw states without a reference. Eight suffice for conditioned states with any finite reference.\\
 \bottomrule
 \end{tabularx}
 \medskip
-{\small\color{Quiet}Throughout, recovery uses all surviving matrix entries, including complex off-diagonal entries. Observing the 64 populations alone does not provide this information. The six formal statements and the scope of the supplementary calculation are listed on the final page.}
+{\small\color{Quiet}Throughout, recovery uses all surviving matrix entries, including complex off-diagonal entries. Observing the 64 populations alone does not provide this information. The ten formal statements and the scope of the supplementary calculation are listed on the final page.}
 
 
 \pageheading{01}{The nineteen columns}{GEOMETRY}
@@ -280,7 +281,7 @@ Indeed, if $Z_{ii}\ne0$ for a visible $i$, column $i$ witnesses a pivot. The two
           T\Big(\sum_{i\in P} a_i |w_i|^2\Big)\big|_V=0
                \quad\Longrightarrow\quad a=0 .
 \]
-Even homogeneity can be dropped for this simultaneous test. For nonlinear $T$ this is a statement about vanishing, not pairwise injectivity.}
+Even homogeneity can be dropped for this simultaneous test. For nonlinear $T$ the test concerns only the inverse image of zero.}
 
 \head{Both directions for the physical linear response}
 Take $c\ne0$. If the $\cE_c$ response vanishes, the encoded block is quiet and its diagonal passes through $P_c$. Conversely any quiet block is realized by a source matrix. Indeed $Q=AA^*$ fixes every word, and $Q$ is real symmetric. Thus $QZQ=Z$, so $X=A^*ZA$ gives $AXA^*=Z$. This proves
@@ -291,14 +292,100 @@ Take $c\ne0$. If the $\cE_c$ response vanishes, the encoded block is quiet and i
 H_{V,P}(c)_{si}&=(P_c|w_i|^2)(s),\quad s\in V,\ i\in P .
 \end{aligned}
 \]
-In fact the nullities agree, by the displayed expansion and its inverse. This also tests each block of a finite reference. Whether a kernel vector can occur as a difference of states additionally depends on its trace.
+In fact the nullities agree, by the displayed expansion and its inverse. This also tests each block of a finite reference. The role of the input trace depends on whether we condition the reading.
 
 \head{Computing the pivots}
 Choose 19 independent visible rows $J=W_I$. A pivot must belong to $I$ since a word vanishing there is zero. The candidate for $i\in I$ is $WJ^{-1}e_i'$. Retain the column exactly when it vanishes at all extra visible rows. This gives the smaller test directly from the scalar frame.
 \proofs{\lnk{joint_profiles}, \lnk{count_pivots}, \lnk{decomposition}, \lnk{realizes}, \lnk{regular_iff}.}
 
 
-\pageheading{09}{A single contrast for every mask}{INTEGRAL DETERMINANTS}
+
+\pageheading{09}{Which linear ambiguities are physical?}{DENSITY MATRICES}
+For the rest of this section fix a separating mask, the second channel $\cE_c$ and $0<c\le1$. Write $R$ for the resulting linear map, before conditioning. Set
+\[
+ B=H_{V,P}(c),\qquad q_i=\sum_{s\in H}|w_i(s)|^2 .
+\]
+In the basis from Section 8, a Hermitian element of $\ker R$ corresponds to a real vector $a\in\ker B$. Its trace equals $q^\top a$, since the encoding is an isometry. The entries of $B$ are real. A nonzero complex dependence therefore gives a nonzero real one.
+
+\head{Every nonzero positive input survives}
+At least one visible diagonal entry is positive before the noise. Indeed a factorization $X=LL^*$ with zero visible population would give $A_V L=0$ and hence $L=0$. The term $p_c(0)>0$ retains some of that population. This argument also works blockwise with a finite reference. Write $m(X)=\tr R(X)$ and $\widehat R(X)=R(X)/m(X)$.
+
+\note{\textbf{Three tests.} The middle column describes the data retained in each experiment. The last column gives a necessary and sufficient condition for uniqueness among all normalized input states.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Reference & Data & Test\\
+\midrule
+None & Conditioned matrix & $\ker B=0$\\
+One extra bit & Raw matrix including the bit & $\ker B=0$\\
+None & Raw matrix & $\ker B\cap q^\perp=0$\\
+\bottomrule
+\end{tabular}
+\end{center}}
+
+\head{Why the tests differ}
+A nonzero Hermitian $Z$ in the kernel produces positive matrices
+\[
+ X_\pm=(I\pm Z)(I\pm Z)^*+I,\qquad X_+-X_-=4Z .
+\]
+They have the same nonzero reading and cannot be proportional. Normalize each to trace one. Their conditioned outputs agree. If $\tr Z=0$, normalization also preserves equality of raw outputs. Conversely, a raw collision of states has traceless difference. A conditioned collision gives a kernel element by dividing each input by its survival mass and subtracting. Input trace one makes that element nonzero for different states.
+
+For an extra bit, compare $X_+\oplus X_-$ with $X_-\oplus X_+$, normalized by their common trace. The two raw readings coincide even when the two input blocks have different traces. Conversely an injective map acts injectively block by block. The bit can be entirely classical in this construction.
+\proofs{\lnk{physical_tests}, \lnk{hermitian_kernel}, \lnk{pair}, \lnk{rawBit_iff}, \lnk{raw_iff}, \lnk{physical_exceptions}.}
+
+\pageheading{10}{A rank test from two signs}{THE EXACT CRITERION}
+Keep the same profiles. For $a\in\R^P$ let $n_+(a)$ and $n_-(a)$ count the strictly positive and strictly negative coordinates. For a real matrix $C$ with columns indexed by $P$ put
+\[
+ \mathcal S(C;r,k)\ \Longleftrightarrow\
+ \nexists\, a\in\ker_{\R} C\setminus\{0\}
+          \text{ with } n_+(a)\le r,\quad n_-(a)\le k .
+\]
+For two density matrices $X,Y$, impose $\min(\rk X,19)\le r$ and $\min(\rk Y,19)\le k$. In particular $k=19$ allows any competitor, even when a reference increases the dimension of the input.
+
+\note{\textbf{Signed rank theorem.} Fix any nonnegative integers $r,k$. For every finite nonempty reference system,
+\[
+ \mathcal S(B;r,k)\iff
+       \bigl(\widehat R(X)=\widehat R(Y)\ \Longrightarrow\ X=Y\bigr)
+\]
+for all states within these bounds. For raw outputs without a reference append the row $q^\top$ to $B$ in this criterion. The same $P,w_i$ work for every $c,r,k$.}
+
+\head{The lower bounds on rank}
+First omit the reference. A conditioned collision gives two positive semidefinite inputs with equal raw outputs by rescaling by the reciprocal survival masses. For a raw collision use the inputs as given. Denote the resulting pair by $U_1,U_2$. Section 8 gives
+\[
+ A(U_1-U_2)A^*=\sum_{i\in P} a_i w_i w_i^* .
+\]
+Compress to the sensors with $a_i>0$. The first encoded matrix on these rows and columns equals a positive diagonal matrix plus the corresponding block of the second. Its rank is $n_+(a)$, so $\rk U_1\ge n_+(a)$. Interchanging the inputs gives $\rk U_2\ge n_-(a)$. A raw collision also gives $q^\top a=0$.
+
+\head{A collision from every forbidden vector}
+Use $a=a^+-a^-$ and form $U_\pm=A^*\big(\sum_i a_i^\pm w_i w_i^*\big)A$. These matrices are positive semidefinite with ranks at most $n_\pm(a)$. Re-encoding recovers the two sums, so the readings are equal and the matrices differ. Both are nonzero by positive survival. Normalize them separately for the conditioned problem. They remain distinct because proportional matrices with the same nonzero reading coincide. In the raw case the extra row gives equal traces. This proves the converse.
+\proofs{\lnk{signed_rank_test}, \lnk{first_count}, \lnk{negative_count}, \lnk{states_iff}. The extension to references follows on the next page.}
+
+
+
+\pageheading{11}{A single test for every reference size}{TRANSFER}
+The signed test has at most 19 real variables, independently of the dimension of the reference. We first explain why a reference cannot create new conditioned collisions below the permitted ranks.
+
+\head{Recovering the joint matrix}
+Suppose $\widehat R(X)=\widehat R(Y)$. Put $U=X/m(X)$ and $Z=Y/m(Y)$. For a reference vector $v\in\C^D$ denote compression by
+\[
+     U[v]=(I\otimes v)^*U(I\otimes v).
+\]
+Every step of the raw reading acts on the sensor factor only. Consequently $R(U[v])=R(Z[v])$. Each compression is positive semidefinite and
+\[
+  \rk U[v]\le\min(\rk X,19),\qquad
+  \rk Z[v]\le\min(\rk Y,19).
+\]
+Section 10 proves equality of the two compressions directly for positive matrices with equal raw readings and these rank bounds. This argument uses no equality of the traces of the compressions.
+
+Vary $v$ over the standard basis and the vectors $e_i'+e_j'$ and $e_i'+\mathrm i e_j'$. Polarization recovers all pairs of reference indices, so $U=Z$. Taking the trace then gives $X=Y$. In the opposite direction any collision without a reference can be tensored with one fixed pure reference state. This preserves ranks, trace and equality of the conditioned outputs.
+
+\head{Returning to the arithmetic experiment}
+Use $n$ for the mesh index called $r$ in Section 2. Choose one profile frame for each separating mask. For every $\varepsilon>0$ and sufficiently large $n$, followed by sufficiently large $U$, take the set $T$ in Section 2. For each reference, allowed deletion $F$ and calibration, choose a law family $a(\rho)$ for each input state as in Section 6. All these laws can be fixed before the following tests.
+\note{\textbf{Prime rank transfer.} For every separating mask $M$, every $0<c\le1$ and every pair $r,k$, the conditioned second-channel reading of the prime synthesis distinguishes all state pairs with these rank bounds exactly when $\mathcal S(H_{V,P}(c);r,k)$ holds.}
+The reason is the identity $C(\rho)C(\rho)^*=(A\otimes I)\rho(A\otimes I)^*$ for every input. Substitution gives both directions. In particular, when a signed dependence yields a collision the conclusion applies to the already selected laws. There is no fresh optimization of the prime weights for a change of mask, rank or contrast.
+\proofs{\lnk{view_compress}, \lnk{unscaled_for_reference}, \lnk{ext_compress}, \lnk{to_single}, \lnk{all_ranks}, \lnk{prime_rank_transfer}.}
+
+\pageheading{12}{A single contrast for every mask}{INTEGRAL DETERMINANTS}
 Let $M$ separate and choose 19 visible rows $I$ with $J=W_I$ nonsingular. Multiply the response of $\cE_c$ on a reference block by 64 and write it as a matrix on ordered pairs of indices. Retain just the rows in $I\times I$. For $c\ne0$, divide each off-diagonal row by $c^3$. The resulting determinant $p(c)$ is integral as a polynomial and
 \[
  p(1)=\det(J\otimes J)=(\det J)^{38}\ne0 .
@@ -315,21 +402,21 @@ Repeated choices of a label give proportional rows and zero determinant. Every s
 \[
           p(c)=c^{30}q(c),\qquad q\in\Z[c],\quad\deg q\le42.
 \]
-For each mask the exceptional set of nonzero contrasts is contained in the roots of $q$. In particular all exceptions are algebraic and there are at most 42, even though the full response has 361 columns.
+For this mask each exceptional nonzero contrast is a root of $q$. Thus the first two experiments in Section 9 fail at the same set of at most 42 algebraic contrasts. This set is empty if $|M|\le21$.
 
 \head{Choosing a rational contrast before seeing the mask}
-The labels form a down-set. Replace each column of $J$ by the sum of columns indexed by its subsets. This triangular operation has determinant one. The column of label $h$ becomes $2^{\wt h}$ times the indicator of $s\mathbin{\&}h=0$, where $\&$ denotes bitwise intersection. Calling this zero-one matrix $B$, we have
+The labels form a down-set. Replace each column of $J$ by the sum of columns indexed by its subsets. This triangular operation has determinant one. The column of label $h$ becomes $2^{\wt h}$ times the indicator of $s\mathbin{\&}h=0$, where $\&$ denotes bitwise intersection. Call this zero-one matrix $B_0$. Then
 \[
- \det J=2^{30}\det B,\qquad 1\le|\det B|\le
+ \det J=2^{30}\det B_0,\qquad 1\le|\det B_0|\le
  \left\lfloor 19^{19/2}/2^{30}\right\rfloor=1309
 \]
-by Hadamard's inequality. If $p(a/b)=0$ with $b>0$, any odd squarefree divisor $d$ of $a-b$ coprime to $b$ divides $p(1)$ by clearing denominators. Thus $d\mid\det B$, ruling out $d>1309$.
+by Hadamard's inequality. If $p(a/b)=0$ with $b>0$, any odd squarefree divisor $d$ of $a-b$ coprime to $b$ divides $p(1)$ by clearing denominators. Thus $d\mid\det B_0$, ruling out $d>1309$.
 
 \note{$2048-683=1365=3\cdot5\cdot7\cdot13$. Hence $\cc=683/2048$ works for \emph{every} separating mask. No search through the $2^{64}$ masks is required.}
 \proofs{\lnk{weight_window}, \lnk{reduce_minor}, \lnk{det_at_one}, \lnk{short_det}, \lnk{safe}, \lnk{finite_exceptions}.}
 
 
-\pageheading{10}{Twenty live sensors and a resonance}{EXACT EXAMPLE}
+\pageheading{13}{Twenty live sensors and a resonance}{EXACT EXAMPLE}
 Use the following 19 rows in this order, with indices starting at zero,
 \[
  I=(0,18,27,23,30,2,11,37,44,53,60,32,41,49,56,5,12,38,47).
@@ -360,8 +447,8 @@ The cubic is strictly negative on $(0,1]$. Each matrix entry has degree at most 
 \proofs{\lnk{Resonance.physical_failure} proves the physical collision. The uniqueness calculation uses \lnk{supplement/resonance.py}.}
 
 
-\pageheading{11}{The first invisible pair has rank five}{A PHYSICAL THRESHOLD}
-Keep the mask of Section 10. At $c=1/3$ every entry of the $20\times16$ joint profile matrix is strictly positive. Nevertheless its rank is 15. One can check this using a nonzero minor of size 15 and the following explicit dependence. In the table the row labels refer to the \emph{sensor numbers}. Unlisted coordinates have weight zero.
+\pageheading{14}{The first invisible pair has rank five}{A PHYSICAL THRESHOLD}
+Keep the mask of Section 13. At $c=1/3$ every entry of the $20\times16$ joint profile matrix is strictly positive. Nevertheless its rank is 15. The following dependence uses ten of its columns. In the table the row labels refer to the \emph{sensor numbers}. Unlisted coordinates have weight zero.
 \begin{center}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
@@ -378,16 +465,23 @@ Let $b^\pm\in\R^{19}$ be the two nonnegative vectors, ordered as $I$. The equali
 \]
 Both $X_\pm$ have rank five since $K$ is invertible. The states $X_\pm/254$ differ by $G/127$ and yield exactly the same raw reading. Inspecting each profile separately would miss the cancellation.
 
+\head{The certificate behind the rank claim}
+Let $b=b^+-b^-$, so $b_{10}=1$ with zero-based indices. For the $19\times19$ matrix $H$ in Section 13 the Lean files exhibit an integer matrix $C$ satisfying
+\[
+ C\big(81H(1/3)\big)=2\,938\,175\,253\,806\,592\,(I_{19}-b(e'_{10})^\top).
+\]
+Thus the only possible dependence is a multiple of $b$. The collision realizes it, so the complex kernel on a single block is exactly $\C G$.
+
 \head{Uniqueness below rank five}
-The kernel on a single complex block is precisely $\C G$, by the rank calculation and the joint profile theorem. The congruence $JGJ^\top=32\diag(b^+-b^-)$ gives inertia $(5,5,9)$. If two distinct positive semidefinite matrices have the same raw measurement, their difference is a nonzero real multiple of $G$. Each matrix has rank at least five: on the positive subspace of the difference the first matrix is positive definite, and on the negative subspace the second is positive definite.
+ The congruence $JGJ^\top=32\diag(b^+-b^-)$ gives inertia $(5,5,9)$. If two distinct positive semidefinite matrices have the same raw measurement, their difference is a nonzero real multiple of $G$. On the positive subspace of the difference the first matrix is positive definite, and on the negative subspace the second is positive definite. Both ranks are at least five.
 
-This argument extends to \emph{any} finite reference. Apply the single-block result for each pair of reference indices. A nonzero Hermitian difference must be $G\otimes T$ for a nonzero Hermitian $T$. Restrict to an eigenvector of $T$ with nonzero eigenvalue. The compressed difference is a nonzero real multiple of $G$, and compression cannot raise rank.
+With a reference, each block of an invisible difference is in $\C G$ and has trace zero. A nonzero Hermitian difference has a nonzero compression by polarization. Its rank is bounded by the same argument as in Section 11.
 
-\note{\textbf{Sharp conclusion.} A state of rank at most four is unique even among competitors of unrestricted rank. This holds for conditioned readings too. Equality after conditioning gives equal raw readings after a positive rescaling, and input trace one removes that rescaling. Tensoring the rank-five pair with any pure reference state preserves its rank and its collision.}
-\proofs{The rank threshold uses the joint profile theorem and exact matrix data. See the proof-status table for the scope of formal verification.}
+\note{\textbf{Sharp conclusion.} A state of rank at most four is unique even among competitors of unrestricted rank. This holds for conditioned readings too. Equality after conditioning gives equal raw readings after a positive rescaling, and the zero trace of the kernel together with input trace one removes that rescaling. Tensoring the rank-five pair with any pure reference state preserves its rank and its collision.}
+\proofs{\lnk{original_rows}, \lnk{relation}, \lnk{kernel_iff}, \lnk{inertia}, \lnk{normalized_unique}, \lnk{rank_five_boundary}.}
 
 
-\pageheading{12}{Calibration and stability}{WHAT THE RECONSTRUCTION COSTS}
+\pageheading{15}{Calibration and stability}{WHAT THE RECONSTRUCTION COSTS}
 Consider the second channel. For one block $X$, let $D(c)$ be the response matrix multiplied by 64, with rows indexed by $H\times H$ and columns by $L\times L$. Set erased rows to zero. Its visible entries are
 \[
  D_{(s,t),(x,y)}(c)=W_{sx}W_{ty}
@@ -410,7 +504,7 @@ Suppose $W_V$ has full column rank. Before normalization, each entry has degree 
 For conditioned outputs cross-multiply by the two survival masses. Each difference polynomial now has degree at most eight. Again zero gives one comparison for free. Eight settings suffice. For a finite reference, first sum the diagonal reference blocks to take the partial trace. This commutes with the readout and preserves its mass. The reference-free argument recovers the marginal, hence the survival masses coincide at every measured contrast. Equality of the raw outputs at these settings then determines each block by interpolation. Conversely a nonseparating mask admits a fixed pair colliding at every setting.
 
 \head{A necessary amplification}
-At the mask of Section 10, $\cc-1/3=1/6144$. For the two states constructed there, the ratio of the discrepancy at source entry $(5,15)$ to the largest raw entry discrepancy at $\cc$ is
+At the mask of Section 13, $\cc-1/3=1/6144$. For the two states constructed there, the ratio of the discrepancy at source entry $(5,15)$ to the largest raw entry discrepancy at $\cc$ is
 \[
        \frac{2533274790395904}{18466435603}>137182.
 \]
@@ -418,10 +512,10 @@ Any exact inverse must account for this amplification. The arithmetic choice of 
 \proofs{\lnk{calibration}, \lnk{raw_four}, \lnk{normalized_eight}, \lnk{perturbation}, \lnk{Resonance.witness}.}
 
 
-\pageheading{13}{What the formal package certifies}{PROOF MAP}
-The target namespace is \lnk{AegisSubmission}. The two entry points are \lnk{prime_snowflake} for the arithmetic realization and \lnk{profile_iff} for the geometry of the diagonal data. The last row gives the simultaneous replacement for the single-profile test.
+\pageheading{16}{What the formal package certifies}{PROOF MAP}
+The target namespace is \lnk{AegisSubmission}. The two entry points are \lnk{prime_snowflake} for the arithmetic realization and \lnk{profile_iff} for the geometry of the diagonal data. The last row composes the synthesis and the signed rank test.
 
-\begin{tabularx}{\linewidth}{@{}p{45mm}X@{}}
+{\small\begin{tabularx}{\linewidth}{@{}p{45mm}X@{}}
 \toprule
 \cv{Lean declaration} & \cv{Scope}\\
 \midrule
@@ -431,11 +525,15 @@ The target namespace is \lnk{AegisSubmission}. The two entry points are \lnk{pri
 \lnk{universal_contrast} & The 42-exception bound, arithmetic safety test, dyadic contrast, physical collision at $1/3$, and strict amplification lower bound.\\
 \lnk{calibration} & Persistent failure, raw and conditioned tests, and a decoder with an entrywise error bound.\\
 \lnk{joint_profiles} & At most 19 normalized profiles suffice. The vanishing test works for arbitrary mixers. For the second lift it is equivalent to full linear injectivity whenever $c\ne0$.\\
+\lnk{physical_tests} & Exact tests for conditioning, a binary reference and raw states with no reference.\\
+\lnk{signed_rank_test} & Two rank caps, every separating mask and every physical contrast. Conditioned recovery extends to any finite reference.\\
+\lnk{rank_five_boundary} & The 44-erasure example has uniqueness through rank four and an explicit pair at rank five.\\
+\lnk{prime_rank_transfer} & A common prime set and fixed state laws give exactly the signed test, simultaneously for all masks that separate.\\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
 
 \head{Scope of the supplementary calculations}
-The determinant gcd, the reduced ranks at $1/3$, the rank-five pair and the proof of minimal rank in Sections 10 and 11 go beyond these six Lean statements. The supplementary program uses integer and rational arithmetic. The implications for generic matrices, signs and reference systems are explained in the text. All channels here are specified mathematical maps. No experiment or physical implementation is assumed.
+The determinant gcd in Section 13 and the change of sign for a 19-row minor are supplementary calculations in exact arithmetic. The Lean proof of the rank boundary at $1/3$ uses the integer certificate in Section 14. All channels are mathematical maps. No physical implementation is assumed.
 
 \head{Sources and attribution}
 {\small
