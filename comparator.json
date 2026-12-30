@@ -11,7 +11,10 @@
     "AegisSubmission.physical_tests",
     "AegisSubmission.signed_rank_test",
     "AegisSubmission.rank_five_boundary",
-    "AegisSubmission.prime_rank_transfer"
+    "AegisSubmission.prime_rank_transfer",
+    "AegisSubmission.support_hierarchy",
+    "AegisSubmission.small_erasures",
+    "AegisSubmission.physical_spectrum"
   ],
   "definition_names": [],
   "permitted_axioms": [

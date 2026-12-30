@@ -5,7 +5,7 @@ This selection preserves the credits and licenses in NOTICE and LICENSE.
 module
 public import SnowflakeStatement.AllRanks
 
-/-! # Ten challenges in arithmetic synthesis, erasure geometry and joint-state recovery
+/-! # Thirteen challenges in arithmetic synthesis, erasure geometry and joint-state recovery
 The SnowflakeStatement files contain only the definitions needed by the
 statements. They depend on Mathlib and are disjoint from the proof modules.
 -/
@@ -38,7 +38,7 @@ theorem prime_snowflake.{v} {ε : ℝ} (he : 0 < ε) :
           ∀ M : Finset H, Separates M → ∀ b : Bool,
             Identifies b M (683/2048) (receive b M (683/2048) Y) ρ ∧
             ∀ c : ℝ, 0 < c → c ≤ 1 →
-              (b = true → M.card ≤ 21 ∨ Regular M c) →
+              (b = true → M.card ≤ 25 ∨ Regular M c) →
                 Identifies b M c (receive b M c Y) ρ := by
   sorry
 
@@ -75,11 +75,11 @@ the second lift concern the linear response on arbitrary complex inputs.
 The physical obstruction below uses genuine states of trace one. -/
 theorem universal_contrast.{v} :
     (∀ (M : Finset H) (b : Bool), Collision thin b M (683/2048) ↔ ¬Separates M) ∧
-    (∀ (M : Finset H), M.card ≤ 21 → ∀ (b : Bool) (c : ℝ), 0 < c → c ≤ 1 →
+    (∀ (M : Finset H), M.card ≤ 25 → ∀ (b : Bool) (c : ℝ), 0 < c → c ≤ 1 →
       (Collision thin b M c ↔ ¬Separates M)) ∧
     (∀ M : Finset H, Separates M →
       (∃ E : Finset ℝ, E.card ≤ 42 ∧ (∀ c, c ∈ E ↔ 0 < c ∧ c ≤ 1 ∧ ¬Regular M c) ∧
-        (M.card ≤ 21 → E = ∅) ∧ (683/2048:ℝ) ∉ E ∧ (∀ c ∈ E, IsAlgebraic ℤ c)) ∧
+        (M.card ≤ 25 → E = ∅) ∧ (683/2048:ℝ) ∉ E ∧ (∀ c ∈ E, IsAlgebraic ℤ c)) ∧
       (∀ (a b d : ℕ) (c : ℝ), (b:ℝ) * c = a → c ≠ 0 →
         (d:ℤ) ∣ (a:ℤ)-b → Nat.Coprime d b → Nat.Coprime d 2 →
         Squarefree d → 1309 < d → Regular M c) ∧
@@ -136,7 +136,7 @@ theorem physical_tests (M : Finset H) (hm : Separates M) :
         (conditioned M c ↔ Resolves M P w (walk c 6)) ∧
         (rawBit M c ↔ Resolves M P w (walk c 6)) ∧
         ((¬Collision thin true M c) ↔ traced M P w (walk c 6))) ∧
-    (∃ E : Finset ℝ, E.card ≤ 42 ∧ (683/2048:ℝ) ∉ E ∧ (M.card ≤ 21 → E = ∅) ∧
+    (∃ E : Finset ℝ, E.card ≤ 42 ∧ (683/2048:ℝ) ∉ E ∧ (M.card ≤ 25 → E = ∅) ∧
       (∀ c ∈ E, IsAlgebraic ℤ c) ∧
       (∀ c, c ∈ E ↔ 0 < c ∧ c ≤ 1 ∧ ¬conditioned M c) ∧
       ∀ c, c ∈ E ↔ 0 < c ∧ c ≤ 1 ∧ ¬rawBit M c) := by
@@ -192,6 +192,46 @@ theorem prime_rank_transfer.{u} :
               ∀ ρ σ : State, min ρ.val.rank 19 ≤ r → min σ.val.rank 19 ≤ k →
                 normalized (receive true M c (Y ρ)) =
                   normalized (receive true M c (Y σ)) → ρ.val = σ.val := by
+  sorry
+
+/-- Each address must see its own word but none of the other words.
+The bound holds at all dimensions, with equality certified for j = 0,...,4. -/
+theorem support_hierarchy :
+    (∀ P S : Finset H,
+      (∀ p ∈ P, ∃ f, Word f ∧ (∀ s ∉ S, f s = 0) ∧ f p ≠ 0 ∧ ∀ q ∈ P, q ≠ p → f q = 0) →
+      2^P.card * (32 - S.card) ≤ 32) ∧
+    (∀ j : ℕ, j ≤ 4 → ∃ P S : Finset H, P.card = j ∧ 2^j * (32 - S.card) = 32 ∧
+      ∀ p ∈ P, ∃ f, Word f ∧ (∀ s ∉ S, f s = 0) ∧ f p ≠ 0 ∧ ∀ q ∈ P, q ≠ p → f q = 0) := by
+  sorry
+
+/-- Classification of nonempty supports through size 23. The unique
+minimal explanation property can first fail at size 24. -/
+theorem small_erasures :
+    (∀ z : H → ℂ, Word z → (∃ s, z s ≠ 0) → (Stars.loc z).card ≤ 23 →
+      (Stars.loc z).card = 16 ∨ (Stars.loc z).card = 20) ∧
+    (∃ C : Finset (Finset H), C.card = 912 ∧
+      ∀ S, S ∈ C ↔ S.card = 20 ∧ ¬Separates S ∧ ∀ T : Finset H, T ⊂ S → Separates T) ∧
+    (∀ M : Finset H, M.card ≤ 23 → (¬Separates M ↔ ∃! S : Finset H,
+      S ⊆ M ∧ ¬Separates S ∧ ∀ T : Finset H, T ⊂ S → Separates T)) ∧
+    (∃ M S T : Finset H, M.card = 24 ∧ S ⊆ M ∧ T ⊆ M ∧ S ≠ T ∧
+      (¬Separates S ∧ ∀ B : Finset H, B ⊂ S → Separates B) ∧
+      (¬Separates T ∧ ∀ B : Finset H, B ⊂ T → Separates B)) ∧
+    (failures 20).card = 55261632 ∧ (failures 21).card = 486334464 ∧
+    (failures 22).card = 3485972160 ∧ (failures 23).card = 20922734976 := by
+  sorry
+
+open scoped Classical in
+/-- For the two physical channels the set of failures agrees with the scalar
+set through 25 erasures. Its exact cardinality is given through 23 erasures. -/
+theorem physical_spectrum.{v} :
+    (∀ (M : Finset H), M.card ≤ 25 → Separates M →
+      ∀ (b : Bool) (c : ℝ), 0 < c → c ≤ 1 →
+        ∀ (D : Type v) [Fintype D] [DecidableEq D],
+        Function.Injective (fun ρ : Matrix (L × D) (L × D) ℂ => reading b M ρ c)) ∧
+    (∀ k : ℕ, k ≤ 25 → ∀ (b : Bool) (c : ℝ), 0 < c → c ≤ 1 →
+      (powersetCard k univ).filter (fun M => Collision thin b M c) = failures k) ∧
+    (∀ k : ℕ, k ≤ 23 →
+      (failures k).card = 284 * Nat.choose 48 (64-k) + 912 * Nat.choose 44 (64-k)) := by
   sorry
 
 end AegisSubmission

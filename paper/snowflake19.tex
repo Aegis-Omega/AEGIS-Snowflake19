@@ -54,7 +54,7 @@
 \vspace{2mm}{\sffamily\large\color{Sea}Tarik Skalić\par}
 {\sffamily\small\color{Quiet}AEGIS Ω \quad·\quad Research manuscript with formal proofs in Lean 4\par}
 \head{Abstract}
-When does a set of surviving sensors determine a quantum state exactly when it determines a scalar signal? We study a $64\times19$ real Walsh frame whose labels record two carries along a rotation modulo 19. Two channels have identical output populations before erasure and can differ on coherences. For the second channel, even a full-rank scalar measurement can lose a state at contrast $1/3$.
+When does a set of surviving sensors determine a quantum state exactly when it determines a scalar signal? We study a $64\times19$ real Walsh frame whose labels record two carries along a rotation modulo 19. Two channels have identical output populations before erasure and can differ on coherences. Through 25 erasures, scalar and quantum recovery agree at every positive physical contrast. For the second channel, even a full-rank scalar measurement can lose a state at contrast $1/3$.
 \note{\textbf{One contrast for every mask.} Set $\cc=683/2048$. For either channel, a survivor set recovers the state at $\cc$ if and only if its restricted Walsh matrix has rank 19. The positive direction holds after conditioning on survival and with any finite reference system.}
 The guarantee at $\cc$ follows from an integral determinant, a factor $2^{30}$ forced by the Walsh labels, and the squarefree divisor $1365$ of $2048-683$. For each separating mask at most 42 contrasts in $(0,1]$ fail the full linear rank test. A concrete pair of states shows why exact recovery and accurate recovery require different estimates.
 
@@ -62,14 +62,14 @@ The guarantee at $\cc$ follows from an integral determinant, a factor $2^{30}$ f
 \begin{tabularx}{\linewidth}{@{}p{36mm}X@{}}
 \toprule
 \cv{Prime synthesis} & A common prime set admits 49\% deletion relative to the full window. The state can then be encoded before any sensor mask or channel is specified.\\
-\cv{Erasure geometry} & A nonzero frame word has support at least 16. The next possible size is 20. All failing masks through size 19 are counted exactly.\\
-\cv{Single profiles} & We characterize the masks for which individual square profiles test every homogeneous diagonal operation. The uniform cutoff of 21 is sharp for this class.\\
+\cv{Erasure geometry} & The first four joint support sizes are 16, 24, 28 and 30. Exactly 284 and 912 minimal failures of sizes 16 and 20 give all failures through size 23.\\
+\cv{Single profiles} & The individual profile criterion holds through 21 erasures for every homogeneous diagonal operation. A pooling counterexample attains the boundary at 22.\\
 \cv{Rank threshold} & At most 19 real coordinates test two arbitrary rank bounds. A separating example recovers every state of rank at most four but admits a collision of two rank-five states.\\
 \cv{Calibration} & Four distinct positive settings suffice for raw states without a reference. Eight suffice for conditioned states with any finite reference.\\
 \bottomrule
 \end{tabularx}
 \medskip
-{\small\color{Quiet}Throughout, recovery uses all surviving matrix entries, including complex off-diagonal entries. Observing the 64 populations alone does not provide this information. The ten formal statements and the scope of the supplementary calculation are listed on the final page.}
+{\small\color{Quiet}Throughout, recovery uses all surviving matrix entries, including complex off-diagonal entries. Observing the 64 populations alone does not provide this information. Section 16 lists the thirteen formal statements. A separate exact computation extends the count through 25 erasures.}
 
 
 \pageheading{01}{The nineteen columns}{GEOMETRY}
@@ -220,6 +220,146 @@ Erased sensors $16+k$ & 16 & 17 & 18 & 19\\
 At size 20 take $(1+X_0)(1+X_1+X_2+X_4)$. The second factor vanishes for three of the eight sign triples. The support has size $4\cdot5=20$. All eight frequencies occur in the frame. A word on a proper subset would contradict the joint support bound. This mask is minimal and contains no quartet obstruction.
 \proofs{The code checks the catalogue directly. See \lnk{triples_covered}, \lnk{four19}, \lnk{failure_count}, \lnk{minimal20}.}
 
+\pageheading{05A}{Why small words lie on one half}{CLASSIFICATION}
+Represent the cube by seven signs $X_0,\ldots,X_6$ modulo simultaneous negation. Setting $X_6=1$ recovers page 2. The words are the constant plus the permitted quadratic monomials $X_iX_j$. Let $z\ne0$ have support of size $m\le23$. We first find an active vertex of degree two.
+
+\head{A four-point estimate}
+Every derivative has support at most $2m\le46$. A vertex with a single active edge would give a derivative with support 64. Exactly three active edges would give support at least 48. Indeed, up to a factor $2X_i$, the derivative is $aX_j+bX_k+dX_l$ with $abd\ne0$. Among the value and its three single-variable flips at most one can be zero. For any degree at least three, fixing all but three neighbours gives the weaker lower bound 40 from Section 04.
+
+Suppose all active vertices have degree at least four. There are at least five such vertices, and the largest clique in the allowed graph has size four. Pick nonadjacent active vertices $i,j$. At a point and its $i,j,ij$ translates the values $a,b,c,d$ satisfy $a+d=b+c$. Writing $[u]=\one_{\{u\ne0\}}$, we have
+\[
+ [a-b]+[a-c]+[a+d]\ \le\ [a]+[b]+[c]+[d].
+\]
+Only the cases with at most two nonzero entries need checking. A single nonzero entry is impossible. With two, one of the three terms on the left vanishes. Summing gives
+\[
+ |\supp(z+z\circ\tau_i\tau_j)|\le 4m-40-40\le12 .
+\]
+This is a word, hence zero. Every active edge must then meet exactly one of $i,j$. Any neighbour of $i$ has active degree at most two, a contradiction.
+
+\head{The fold}
+Take a degree-two vertex $i$ with neighbours $j,k$. Since its derivative vanishes somewhere, the two nonzero coefficients agree up to sign. Thus the derivative is supported on precisely one half $X_jX_k=\epsilon$. This half contains 16 disjoint $i$-pairs, each contributing at least one point to the support. At most seven points remain on the opposite half.
+
+On either half set $X_j=1$ and $X_k=\pm1$ by choosing the common sign. The restricted word is a multilinear polynomial of degree at most two on five independent signs. A nonzero quadratic term forces support at least eight by a double difference. A nonzero affine function has support at least 16 by a single difference or constancy. Hence the word vanishes on the opposite half.
+\proofs{\lnk{Small.four_cost}, \lnk{Small.small_star}, \lnk{Small.vanish}, \lnk{Small.folded}. The degree argument is over $\C$. The formal proof uses an integer representative of the same support as justified on page 5.}
+
+\pageheading{05B}{Exactly 912 new minimal masks}{ENUMERATION}
+Write the chosen half as $\chi_t=\epsilon$, with $t$ the label of the pair $j,k$, whether or not that edge is present. Multiplication by $\chi_t$ pairs Fourier coefficients at $h$ and $h\oplus t$ with ratio $\epsilon$. Both labels in a nonzero pair must occur. The pairs are the constant with $jk$ when that edge is allowed, and $j\ell,k\ell$ for each common neighbour $\ell$.
+
+{\small\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+\cv{Hubs $j,k$} & \cv{Directions} & \cv{Common neighbours} & \cv{Slots}\\
+\midrule
+Two allowed ordinary neighbours &12&3&4\\
+A missing edge &3&5&5\\
+Vertex 6 and another vertex &6&4&5\\
+\bottomrule
+\end{tabularx}}
+
+In the gauge $X_j=1$, a slot contributes a constant or a multiple of one of the remaining signs. If a constant occurs, multiply the expression by an unused sign and use that sign and its products with the active variables as coordinates. This change is invertible. Up to a common nonvanishing factor the restriction is $\sum_{\ell=1}^5 a_\ell Y_\ell$ on 32 points, with at most four or five allowed slots.
+
+\head{The second support size}
+If two nonzero coefficients differ even up to sign, fixing the other variables leaves four distinct sums. At most one vanishes. This would give support at least 24. Normalize the nonzero coefficients to signs. An odd number of occupied slots never gives zero. Two occupied slots give support 16, and four give
+$2(16-\binom42)=20$.
+
+For four occupied slots simultaneous negation of the signs is irrelevant. The other eight choices give different supports. Indeed identical supports force proportionality by Section 03, which fixes the occupied slots and all relative signs. Different directions intersect in only 16 points, so the half of a 20-point support is unique. Each sign of the half is admissible. There are
+\[
+          2\cdot8\left(12\binom44 + 9\binom54\right)=912
+\]
+such masks. Each is realized by reversing the slot construction, pairing the two coefficients to make the opposite half zero.
+
+\note{On at most 23 sites every nonzero word has support of size 16 or 20. Two different supports there would contradict Section 03. Thus every failing mask of that size contains exactly one minimal failure. At 24 the two supports in Section 03 already coexist.}
+\proofs{\lnk{Small.synth_support}, \lnk{Small.twenty_count}, \lnk{Small.either_size},\linebreak \lnk{Small.unique_core}, \lnk{Small.first_overlap}.}
+
+\pageheading{05C}{The exact erasure law}{SCALAR AND PHYSICAL COUNTS}
+Let $N_k$ count the masks $M$ of size $k$ for which $W_{H\setminus M}$ loses column rank. The previous classification gives the following formula, written in terms of the $64-k$ surviving sites. Binomial coefficients vanish if the lower argument exceeds the upper argument.
+\note{\textbf{Through 23 erasures,}
+\[
+     N_k=284\binom{48}{64-k}+912\binom{44}{64-k}.
+\]
+For a uniformly random $k$-set of erased sensors the failure probability is $N_k/\binom{64}{k}$. No independence of erasures is used in the counting statement.}
+
+\head{What changes at 20}
+The two terms count masks by their unique minimal cause. The second term is first visible at 20. It adds 912 failures that no search restricted to quartets detects.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\cv{Erased} & \cv{From 16 sites} & \cv{From 20 sites} & \cv{Total}\\
+\midrule
+16 & 284 & 0 & 284\\
+17 & 13{,}632 & 0 & 13{,}632\\
+18 & 320{,}352 & 0 & 320{,}352\\
+19 & 4{,}912{,}064 & 0 & 4{,}912{,}064\\
+\rowcolor{Ice} 20 & 55{,}260{,}720 & 912 & 55{,}261{,}632\\
+21 & 486{,}294{,}336 & 40{,}128 & 486{,}334{,}464\\
+22 & 3{,}485{,}109{,}408 & 862{,}752 & 3{,}485{,}972{,}160\\
+\rowcolor{Ice} 23 & 20{,}910{,}656{,}448 & 12{,}078{,}528 & 20{,}922{,}734{,}976\\
+\bottomrule
+\end{tabular}
+\end{center}
+\head{Application to quantum measurements}
+Sections 06–08 define two channels, including one that can destroy recoverability even when the scalar rank is full. Sections 08A–08C show that for either channel and every $0<c\le1$ the actual set of masks admitting a physical collision is the same as the scalar failure set whenever $k\le25$. Consequently the displayed count applies to those collisions for $k\le23$. For $k=24,25$ the formal result gives equality of the failure sets. Sections 05D and 05E count them separately.
+
+\head{Checking an individual failure}
+The supplement lists the 1,196 minimal masks on at most 23 sites. Write a mask as a 64-bit integer with bit $s$ indicating erasure of sensor $s$. The lookup operation for a candidate $M$ and a catalogue entry $B$ is simply $M\mathbin{\&}B=B$. A match always implies failure. The converse and uniqueness are guaranteed through 23 erasures.
+\proofs{\lnk{small_erasures} and \lnk{physical_spectrum}. The count is proved directly for the predicate on words. Neither the TSV catalogue nor the accompanying Python calculation is a premise.}
+
+
+\pageheading{05D}{Which masks are new at 24?}{FINITE SUPPLEMENT · RATIONAL LIFT}
+We give a separate computation for 24 and 25 deletions. We classify \emph{minimal} supports to avoid enumerating all masks. There are 9,440 additional ones, all of size 24.
+
+\head{A necessary test over three elements}
+If $W_{H\setminus M}$ has a complex kernel, it also has a rational kernel by elimination. Clear denominators and choose a primitive integer coefficient vector. At least one coefficient survives modulo 3. The full matrix satisfies $W^\top W=64I$, so the reduced word is nonzero. Its support $S$ is contained in $M$. It can be strictly smaller.
+
+There are $(3^{19}-1)/2=581{,}130{,}733$ projective coefficient vectors to test. The direct program fixes the last nonzero coefficient to one and adds the remaining characters with coefficients $0,\pm1$. Two bit sets store the sites with values $1,-1$. The second program normalizes the signs on an affine basis of the active labels by translation and global negation. For augmented binary rank $r$ this represents $2^{r-1}$ projective vectors. Restoring translations gives identical support lists in both programs.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+\cv{Size} &\cv{Words up to sign}&\cv{Supports}&\cv{Rational rank on survivors}\\
+\midrule
+16 & 284 &284&18\\
+20 & 912 &912&18\\
+22 & 288 &288&19\\
+24 & 9,936 &9,936&17, 18 or 19\\
+\bottomrule
+\end{tabular}
+\end{center}
+No other sizes occur through 25. The first two rows match the previous catalogue. To finish we must test supersets of the last two rows.
+
+\head{From the modular list to the exact rank}
+Group the candidates by translations and bit permutations preserving the three forbidden pairs. These act by row permutations and signed column permutations. There are only two orbits at 22 and thirty-two at 24. For each representative put $B=W_{H\setminus S}$. If $B$ has rank 19, compute a matrix $L$ whose rows form a basis for its left kernel over $\mathbb Q$. Erasing a further set $J$ drops rank exactly when $L_{:,J}$ has dependent columns. Indeed $\ker L=\im B$, and a dependence is a nonzero vector supported on $J$ in this image.
+
+\note{The largest additional deletion test uses three columns. Every proposed minimal failure is checked by exact rank and by restoring each individual erased site. Minimality follows by monotonicity.}
+\proofs{Supplement only. \lnk{direct.cpp} and \lnk{tail25.py} operate independently on the original Walsh labels. Neither program supplies a Lean premise.}
+
+\pageheading{05E}{The correction is exactly 3,000}{FINITE SUPPLEMENT · COUNTING}
+\head{Why testing just the modular support misses 1,440 masks}
+Of the 9,936 modular supports at size 24, exactly 1,168 already contain three older obstructions. Another 8,000 are new minimal failures of rational rank 18 on the surviving rows. The other 768 have full rank even after any one more erasure.
+
+The 288 supports at size 22 have full rational rank. For each, precisely five pairs of further deletions lower rank. Exactly 200 triples do so, all containing one of those pairs. Their two orbit representatives, in hexadecimal with sensor 0 at the least significant bit, are
+\[
+  \text{\lnk{0000000066bbbbdd}}\quad(192),\qquad
+  \text{\lnk{060b0b0d60b0b0d0}}\quad(96).
+\]
+The pairs give $288\cdot5=1{,}440$ distinct minimal supports of size 24 after restoring symmetries. None is in the modular list of that size. For example, adding two erasures to \lnk{66bbbbdd} to obtain \lnk{66bbbbff} produces such a support. This exhausts all possible lifts through size 25.
+
+\head{Counting each failed mask once}
+If two different minimal supports fit on at most 25 sites, they supply two independent words. The elimination in Section 08A gives a basis of two words of size at most $2\cdot25-32=18$. Both have size 16, and their intersection has at least seven sites. Since they are distinct affine spaces of codimension two, the intersection has exactly eight sites. The union is a 24-set. It contains no minimal support of size 24 because it already contains a smaller one.
+
+The catalogue yields 1,168 such unions containing three minimal supports each and 1,368 containing four each. Two different unions cannot fit inside a single 25-set. They would provide two distinct planes of words and thus at least three independent words, which need 28 sites. The excess multiplicity at size 24 is
+\[
+                2\cdot1{,}168+3\cdot1{,}368=6{,}440 .
+\]
+Each minimal 24-set and each overlap has 40 supersets of size 25. Thus $9{,}440-6{,}440=3{,}000$ is the net coefficient.
+
+\note{\textbf{Exact finite count.} For $0\le k\le25$, with the convention of Section 05C,
+\[
+ N_k=284\binom{48}{64-k}+912\binom{44}{64-k}+3{,}000\binom{40}{64-k}.
+\]
+The last two values are $107{,}290{,}922{,}208$ and $477{,}288{,}845{,}056$.}
+\proofs{The finite calculation extends the count. Section 08C gives the formally proved transfer to both physical channels through 25 erasures.}
+
 \pageheading{06}{Two channels with identical populations}{QUANTUM READOUT}
 Let $D$ index any finite reference. A state is a positive semidefinite matrix $\rho$ of trace one on $L\times D$. Encode it as $Y=(A\otimes I_D)\rho(A\otimes I_D)^*$. The reference is left untouched throughout. All formulas below suppress a pair of reference indices.
 
@@ -262,7 +402,7 @@ The indicated pooling mixer sees all lone words. If scalar restriction fails, an
 \head{The threshold 21}
 Two lone words at different pivots are independent, with combined support at most $|M|+2$. The joint support bound excludes this when $|M|\le21$. To see sharpness, use $(1+X_0)(1+X_1)$ and $(1+X_0)(1+X_2)$. Erase their joint support except sensors 4 and 2, respectively. This leaves two pivots and erases 22 sensors. A nonzero invisible word would form an independent pair with the first word on at most 23 sites, a contradiction.
 
-For $\cE_c$, $P_c$ sees each lone word since $p_c(0)>0$. Thus every separating mask of size at most 21 works for both channels. The example at 22 concerns the class of \emph{all} homogeneous mixers. Its pooling failure alone gives no failure for $P_c$.
+For $\cE_c$, $P_c$ sees each lone word since $p_c(0)>0$. Thus every separating mask of size at most 21 works for both channels. The 22-site example uses pooling. Sections 08A–08C extend the physical guarantee through 25 by exploiting the spectrum of $P_c$.
 \proofs{\lnk{profile_iff}, \lnk{profile_all}, \lnk{one_pivot21}, \lnk{boundary22}.}
 
 
@@ -298,6 +438,67 @@ In fact the nullities agree, by the displayed expansion and its inverse. This al
 Choose 19 independent visible rows $J=W_I$. A pivot must belong to $I$ since a word vanishing there is zero. The candidate for $i\in I$ is $WJ^{-1}e_i'$. Retain the column exactly when it vanishes at all extra visible rows. This gives the smaller test directly from the scalar frame.
 \proofs{\lnk{joint_profiles}, \lnk{count_pivots}, \lnk{decomposition}, \lnk{realizes}, \lnk{regular_iff}.}
 
+
+
+\pageheading{08A}{How many independent words fit?}{THE SUPPORT HIERARCHY}
+The general result about homogeneous mixers stops at 21 erasures. We now use the specific Fourier action of the physical mixer. First we need a joint support estimate that holds for every dimension.
+
+\note{\textbf{Support hierarchy.} Suppose $j$ words supported on $S$ are linearly independent over $\C$. Then $2^j(32-|S|)\le32$. For $j=1,2,3,4$ the exact minimum sizes are $16,24,28,30$.}
+
+\head{Eliminating an edge}
+For $|S|\ge32$ the bound is immediate. Otherwise choose one nonzero word $v$ and an active edge $i\ell$. Eliminate this coefficient in the other words, leaving a family $\mathcal B$ of dimension $j-1$. Write $C$ for its joint support and $D$ for the joint support of the $i$-derivatives in $\mathcal B$. Put $J=D\cup\supp\Delta_i v$ and $B=C\cap\tau_i C$. We claim
+\[
+           64+|D|\le2|J|,\qquad |J|+|B|\le2|S|,
+           \qquad 2|C|\le |D|+2|B|.
+\]
+Every $\ell$-pair meets $J$ by the double difference, and $D$ consists of whole $\ell$-pairs. For the second inequality count endpoints in each $i$-pair. If the pair meets $J$, at least one endpoint lies in $S$. If it meets $B$, both lie in $S$. Finally when just one endpoint is in $C$, both endpoints lie in $D$. This proves the third inequality.
+
+It follows that $64+2|C|\le4|S|$, equivalently $32-|C|\ge2(32-|S|)$. Apply induction, starting with the empty family. To see the formal version, choose $j$ evaluation rows where the words have an invertible restriction. Changing basis puts the evaluation matrix in diagonal form. The formal statement uses these distinguished coordinates, which persist after the elimination except for the chosen pivot.
+
+\head{Matching constructions}
+Take the first $j$ words among $(1+X_0)(1+X_i)$ for $i=1,2,4,5$. On $X_0=1$ they vanish simultaneously only if each selected $X_i=-1$. The union therefore has $32-2^{5-j}$ points. Making just one of those signs positive isolates the corresponding word. This proves independence.
+
+In particular a mask of size at most 25 has at most three pivots. Four lone words at different pivots would be independent on at most $25+4=29$ sites.
+\proofs{\lnk{support_hierarchy}, \lnk{Small.residual}, \lnk{Small.simultaneous_size}, \lnk{Small.attained}, \lnk{Small.pivot_size}.}
+
+\pageheading{08B}{One half controls all the pivots}{GEOMETRY OF THE ERASURE MASK}
+For $t\ne0$ call $\{s:\chi_t(s)=\epsilon\}$ a sign half. We prove that if $|M|\le25$ and two distinct pivots exist, there is a single sign half containing \emph{every} lone word's support and at least 22 erased positions.
+
+\head{A basis from the catalogue}
+Let $f,g$ be independent words supported on $S$ with $|S|\le27$. Eliminate an active edge of $f$ in $g$, leaving $u$. Section 08A gives
+\[
+                     |\supp u|\le 2|S|-32\le22 .
+\]
+Next eliminate an active edge of $u$ in $f$, leaving $z$. The same argument applies. The pair $u,z$ is a basis of the original span. Each support has size 16 or 20 by Section 05B. Their union is the original joint support and has size at least 24.
+
+\head{The two supports lie in one half}
+If one has size 20, it lies in a half of the form $X_iX_j=\epsilon$. The other has at most seven points outside that half. Section 05A shows that its restriction to the opposite half must vanish.
+
+If both have size 16, write them as $A,B$. They are affine subspaces of codimension two, each defined by two independent sign constraints. Since $|A\cap B|\ge32-27=5$, the four constraints jointly have rank at most three. Hence some nontrivial character is constant on both supports with the same sign. Equivalently, if the two constraint spaces met only in $0$, orthogonality would give $|A\cap B|=4$.
+
+\head{Agreement across pairs}
+Apply this to any two lone words at different pivots $p,q$, with $S=M\cup\{p,q\}$. Their joint support has at least 24 sites, including both pivots. At least 22 elements of $M$ therefore lie on the resulting half. Any two such halves share at least $44-|M|\ge19$ erased positions. Distinct sign halves have intersection size 0 or 16. The half is therefore the same for every pair, including every possible choice of the lone words.
+
+Call this half $A$. At most three erased sites lie outside $A$. Inside $A$ there is a visible nonpivot $b$, since $|A|=32$ and at most $25+3$ positions are erased or pivots.
+\proofs{\lnk{Small.small_basis}, \lnk{Small.wide_side}, \lnk{Small.shared_side}, \lnk{Small.aligned}.}
+
+\pageheading{08C}{Why the physical guarantee reaches 25}{SPECTRAL CANCELLATION}
+\note{\textbf{Physical recovery.} For $|M|\le25$ and any $0<c\le1$, either channel is injective on the full input space if $\operatorname{Sep}(M)$ holds. Otherwise even distinct pure states can collide. The number 25 is a sufficient cutoff.}
+
+Only $\cE_c$ with at least two pivots needs proof. Write $A=\{\chi_t=\epsilon\}$ for their common half. Let $d=\sum_{i\in P}a_i|w_i|^2$ and $y=P_cd$. Suppose $y|_V=0$. Then $d$ vanishes outside $A$, and $d(b)=y(b)=0$ at the visible nonpivot from Section 08B. Use the unnormalized Walsh transform $\widehat d(u)=\sum_s\chi_u(s)d(s)$.
+
+\head{Excluding the three possible outliers}
+The spectrum of $d$ consists only of differences of labels, hence has weight at most four. Also $\widehat d(t\oplus u)=\epsilon\widehat d(u)$ and $\widehat y(u)=c^{\wt u}\widehat d(u)$. For $h$ of weight at most one, both $63\oplus h$ and $t\oplus63\oplus h$ have zero coefficient in $d$ and thus in $y$. Consequently
+\[
+                  (\chi_t-\epsilon)\chi_{63}\,y
+\]
+has zero sum and zero first moments. It has at most three nonzero entries since $y$ vanishes on $V$. If there were two, a bit separating them would divide the support into two nonempty parts, each with sum zero and thus at least two points. A singleton is impossible as well. Hence $y$ also vanishes outside $A$.
+
+\head{Only two powers of $c$ survive}
+For $c=1$ the mixer is the identity. Otherwise the pairing identity for both $d$ and $y$ forces $\wt u=\wt(u\oplus t)$ wherever $\widehat d(u)\ne0$. Such $u$ is $x\oplus y'$ with $x,y',x\oplus t,y'\oplus t$ all frame labels, since each $w_i$ lives on $A$. Thus $\wt t=2$ or $4$. At weight four, $x,y'$ each use two positions of $t$ and $u$ uses exactly two. At weight two, $u$ uses one position of $t$. Exactly one of $x,y'$ uses one position there, leaving room for at most one outside it. The other uses zero or two positions there and none outside. Hence $\wt u=1$ or $2$.
+
+The correction $y-c^2d$ therefore uses only single bits whose partners under $t$ are also single bits. If any exist they are the two positions of $t$, and their characters are proportional on $A$. The zero at $b$ kills this correction everywhere on $A$. Thus $d|_V=0$, forcing $a_i=d(i)=0$ for every pivot. Apply Section 08.
+\proofs{\lnk{Small.three_points}, \lnk{Small.equal_weights}, \lnk{Small.no_extra}, \lnk{Small.full25}, \lnk{physical_spectrum}.}
 
 
 \pageheading{09}{Which linear ambiguities are physical?}{DENSITY MATRICES}
@@ -521,6 +722,9 @@ The target namespace is \lnk{AegisSubmission}. The two entry points are \lnk{pri
 \midrule
 \lnk{prime_snowflake} & A common set of primes, lawful weights after prime deletion, exact encoding, and identification after sensor erasure under the stated conditions.\\
 \lnk{profile_iff} & Joint support, the sharp cutoff for all homogeneous mixers on separating masks, and the pooling counterexample.\\
+\lnk{support_hierarchy} & The simultaneous support bound in every dimension. It is attained in the first four positive dimensions.\\
+\lnk{small_erasures} & The 912 minimal failures of size 20, uniqueness through 23 erasures and a 24-site overlap.\\
+\lnk{physical_spectrum} & At most 25 erasures, any contrast and both channels. Equal sets of failing masks and a counting formula through size 23.\\
 \lnk{erasure_spectrum} & The support gap, exact enumeration through 19 erasures, and a minimal 20-erasure failure.\\
 \lnk{universal_contrast} & The 42-exception bound, arithmetic safety test, dyadic contrast, physical collision at $1/3$, and strict amplification lower bound.\\
 \lnk{calibration} & Persistent failure, raw and conditioned tests, and a decoder with an entrywise error bound.\\
@@ -532,8 +736,18 @@ The target namespace is \lnk{AegisSubmission}. The two entry points are \lnk{pri
 \bottomrule
 \end{tabularx}}
 
+\proofs{The thirteen statements are in \lnk{Challenge.lean}. Their independent implementations are in \lnk{Solution.lean}. The comparison configuration is \lnk{comparator.json}.}
+
+\pageheading{17}{Reproducing the finite checks}{SUPPLEMENT AND SOURCES}
+\head{A second way to enumerate the 1,196 supports}
+The supplementary program \lnk{supports.py} works directly on the seven-vertex graph. If two incident nonzero coefficients differ up to sign, fixing the other neighbours gives at most one zero among four derivative values. Its support would be at least 48, impossible at $m\le23$. All active coefficients in a connected component are thus proportional to signs. A vertex with odd degree makes its derivative nowhere zero.
+
+There cannot be two active components. Use seven independent spins before quotienting by the global sign. Each component has largest atom at most $3/4$, since an active edge forces at least two distinct values when its endpoints vary. The sum of two independent such variables has largest atom at most $(3/4)^2+(1/4)^2=5/8$ by Cauchy–Schwarz on their probability vectors. Convolution cannot increase that bound. A word supported on 23 sites needs an atom of mass at least $41/64$.
+
+Normalize a spanning tree to positive signs by flipping vertices. Over 4,031 connected even edge sets there are 97,822 remaining sign assignments. Count levels of multiplicity at least 41, undo translations, and compare with the independent quartet and four-slot formulas. The two enumerations produce exactly the same masks, including all 912 of size 20. The catalogue has 714,610 unordered pairs, of which 11,712 first meet the joint support bound of 24.
+
 \head{Scope of the supplementary calculations}
-The determinant gcd in Section 13 and the change of sign for a 19-row minor are supplementary calculations in exact arithmetic. The Lean proof of the rank boundary at $1/3$ uses the integer certificate in Section 14. All channels are mathematical maps. No physical implementation is assumed.
+The ternary search and rational lifts, the graph enumeration, the determinant gcd in Section 13 and the change of sign for a 19-row minor are supplementary calculations in exact arithmetic. The Lean proof of the rank boundary at $1/3$ uses the integer certificate in Section 14. All channels are mathematical maps. No physical implementation is assumed.
 
 \head{Sources and attribution}
 {\small

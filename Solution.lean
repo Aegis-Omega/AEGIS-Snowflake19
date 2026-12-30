@@ -8,6 +8,8 @@ public import AegisTransfer.Patterns.Network
 public import AegisTransfer.Patterns.Realizes
 public import AegisTransfer.Rank.Sharp
 public import AegisTransfer.Rank.AllRanks
+public import AegisTransfer.Small.Address
+public import AegisTransfer.Small.Law
 
 public section
 noncomputable section
@@ -37,12 +39,20 @@ theorem prime_snowflake.{v} {ε : ℝ} (he : 0 < ε) :
           ∀ M : Finset H, Separates M → ∀ b : Bool,
             Identifies b M (683/2048) (receive b M (683/2048) Y) ρ ∧
             ∀ c : ℝ, 0 < c → c ≤ 1 →
-              (b = true → M.card ≤ 21 ∨ Regular M c) →
+              (b = true → M.card ≤ 25 ∨ Regular M c) →
                 Identifies b M c (receive b M c Y) ρ := by
   filter_upwards [(AegisOmega.Transfer.prime_snowflake.{v} he).2.2.2] with r hr
   filter_upwards [hr] with U hU
   obtain ⟨T,ht,hr',hp,hw⟩ := hU
-  exact ⟨T,ht,hr',hp,fun D _ _ => simultaneous (hw D)⟩
+  refine ⟨T,ht,hr',hp,?_⟩
+  intro D _ _ F hF p₀ ρ hρ h1
+  obtain ⟨a,ha,he,hpos,htr,hrec⟩ := simultaneous (hw D) F hF p₀ ρ hρ h1
+  refine ⟨a,ha,he,hpos,htr,fun M hm b => ⟨(hrec M hm b).1,?_⟩⟩
+  intro c hc hc1 hreg
+  refine (hrec M hm b).2 c hc hc1 fun hb => Or.inr ?_
+  rcases hreg hb with h|h
+  · exact Small.injective25 hm h hc hc1 true
+  · exact h
 
 /-- Joint support and the universal scope of the single-profile test. The
 22-erasure counterexample here concerns a homogeneous pooling operation. -/
@@ -79,11 +89,11 @@ the second lift concern the linear response on arbitrary complex inputs.
 The physical obstruction below uses genuine states of trace one. -/
 theorem universal_contrast.{v} :
     (∀ (M : Finset H) (b : Bool), Collision thin b M (683/2048) ↔ ¬Separates M) ∧
-    (∀ (M : Finset H), M.card ≤ 21 → ∀ (b : Bool) (c : ℝ), 0 < c → c ≤ 1 →
+    (∀ (M : Finset H), M.card ≤ 25 → ∀ (b : Bool) (c : ℝ), 0 < c → c ≤ 1 →
       (Collision thin b M c ↔ ¬Separates M)) ∧
     (∀ M : Finset H, Separates M →
       (∃ E : Finset ℝ, E.card ≤ 42 ∧ (∀ c, c ∈ E ↔ 0 < c ∧ c ≤ 1 ∧ ¬Regular M c) ∧
-        (M.card ≤ 21 → E = ∅) ∧ (683/2048:ℝ) ∉ E ∧ (∀ c ∈ E, IsAlgebraic ℤ c)) ∧
+        (M.card ≤ 25 → E = ∅) ∧ (683/2048:ℝ) ∉ E ∧ (∀ c ∈ E, IsAlgebraic ℤ c)) ∧
       (∀ (a b d : ℕ) (c : ℝ), (b:ℝ) * c = a → c ≠ 0 →
         (d:ℤ) ∣ (a:ℤ)-b → Nat.Coprime d b → Nat.Coprime d 2 →
         Squarefree d → 1309 < d → Regular M c) ∧
@@ -99,10 +109,16 @@ theorem universal_contrast.{v} :
           reading true M σ (683/2048) i j‖ ≤ δ) ∧
         137182 * δ < ‖ρ (5,()) (15,()) - σ (5,()) (15,())‖ := by
   obtain ⟨hc,hs,ht,hn,ho⟩ := Resonance.physical_failure
-  refine ⟨decisive,fun _ h b c => collision_iff h b (c:=c),?_,
+  refine ⟨decisive,fun _ h b _ hc hc' => Small.collision25 h hc hc' b,?_,
     Resonance.lost,hc,hs,ht,hn,ho,Resonance.witness⟩
   intro M hm
-  refine ⟨finite_exceptions hm,?_,fun b _ _ _ _ => uniform_recovery _ hm b⟩
+  obtain ⟨E,hE,hx,_,h0,hA⟩ := finite_exceptions hm
+  have empty (hm' : M.card ≤ 25) : E = ∅ := by
+    apply eq_empty_iff_forall_notMem.mpr
+    intro c hc
+    obtain ⟨h1,h2,hn⟩ := (hx c).mp hc
+    exact hn (Small.injective25 hm hm' h1 h2 true)
+  refine ⟨⟨E,hE,hx,empty,h0,hA⟩,?_,fun b _ _ _ _ => uniform_recovery _ hm b⟩
   intro a b d c he h0 hd hb h2 hsq hbig
   exact (Response.exact_rank _ _).mp (Response.safe hm he h0 hd hb h2 hsq hbig)
 
@@ -151,11 +167,17 @@ theorem physical_tests (M : Finset H) (hm : Separates M) :
         (conditioned M c ↔ Resolves M P w (walk c 6)) ∧
         (rawBit M c ↔ Resolves M P w (walk c 6)) ∧
         ((¬Collision thin true M c) ↔ traced M P w (walk c 6))) ∧
-    (∃ E : Finset ℝ, E.card ≤ 42 ∧ (683/2048:ℝ) ∉ E ∧ (M.card ≤ 21 → E = ∅) ∧
+    (∃ E : Finset ℝ, E.card ≤ 42 ∧ (683/2048:ℝ) ∉ E ∧ (M.card ≤ 25 → E = ∅) ∧
       (∀ c ∈ E, IsAlgebraic ℤ c) ∧
       (∀ c, c ∈ E ↔ 0 < c ∧ c ≤ 1 ∧ ¬conditioned M c) ∧
       ∀ c, c ∈ E ↔ 0 < c ∧ c ≤ 1 ∧ ¬rawBit M c) := by
-  exact ⟨three_experiments M hm,physical_exceptions hm⟩
+  obtain ⟨E,hE,hy,_,ha,hc,hb⟩ := physical_exceptions hm
+  refine ⟨three_experiments M hm,E,hE,hy,?_,ha,hc,hb⟩
+  intro hM
+  apply eq_empty_iff_forall_notMem.mpr
+  intro c h
+  obtain ⟨h1,h2,hn⟩ := (hb c).mp h
+  exact hn fun _ _ _ _ _ _ he => Small.injective25 hm hM h1 h2 true he
 
 /-- For each separating set of retained signals a single profile frame tests
 all contrast and rank parameters, with unrestricted finite reference dimension. -/
@@ -242,5 +264,47 @@ theorem prime_rank_transfer.{u} :
     apply ht ⟨ρ,hρ,tρ⟩ ⟨σ,hσ,tσ⟩ hr hk
     rw [hY,hY]
     exact hh
+
+/-- Each address must see its own word but none of the other words.
+The bound holds at all dimensions, with equality certified for j = 0,...,4. -/
+theorem support_hierarchy :
+    (∀ P S : Finset H,
+      (∀ p ∈ P, ∃ f, Word f ∧ (∀ s ∉ S, f s = 0) ∧ f p ≠ 0 ∧ ∀ q ∈ P, q ≠ p → f q = 0) →
+      2^P.card * (32 - S.card) ≤ 32) ∧
+    (∀ j : ℕ, j ≤ 4 → ∃ P S : Finset H, P.card = j ∧ 2^j * (32 - S.card) = 32 ∧
+      ∀ p ∈ P, ∃ f, Word f ∧ (∀ s ∉ S, f s = 0) ∧ f p ≠ 0 ∧ ∀ q ∈ P, q ≠ p → f q = 0) := by
+  exact ⟨Small.simultaneous_size,Small.attained⟩
+
+/-- Classification of nonempty supports through size 23. The unique
+minimal explanation property can first fail at size 24. -/
+theorem small_erasures :
+    (∀ z : H → ℂ, Word z → (∃ s, z s ≠ 0) → (Stars.loc z).card ≤ 23 →
+      (Stars.loc z).card = 16 ∨ (Stars.loc z).card = 20) ∧
+    (∃ C : Finset (Finset H), C.card = 912 ∧
+      ∀ S, S ∈ C ↔ S.card = 20 ∧ ¬Separates S ∧ ∀ T : Finset H, T ⊂ S → Separates T) ∧
+    (∀ M : Finset H, M.card ≤ 23 → (¬Separates M ↔ ∃! S : Finset H,
+      S ⊆ M ∧ ¬Separates S ∧ ∀ T : Finset H, T ⊂ S → Separates T)) ∧
+    (∃ M S T : Finset H, M.card = 24 ∧ S ⊆ M ∧ T ⊆ M ∧ S ≠ T ∧
+      (¬Separates S ∧ ∀ B : Finset H, B ⊂ S → Separates B) ∧
+      (¬Separates T ∧ ∀ B : Finset H, B ⊂ T → Separates B)) ∧
+    (failures 20).card = 55261632 ∧ (failures 21).card = 486334464 ∧
+    (failures 22).card = 3485972160 ∧ (failures 23).card = 20922734976 := by
+  exact ⟨fun _ => Small.either_size,Small.minimal_twenty,Small.unique_core,
+    Small.first_overlap,Small.totals⟩
+
+open scoped Classical in
+/-- For the two physical channels the set of failures agrees with the scalar
+set through 25 erasures. Its exact cardinality is given through 23 erasures. -/
+theorem physical_spectrum.{v} :
+    (∀ (M : Finset H), M.card ≤ 25 → Separates M →
+      ∀ (b : Bool) (c : ℝ), 0 < c → c ≤ 1 →
+        ∀ (D : Type v) [Fintype D] [DecidableEq D],
+        Function.Injective (fun ρ : Matrix (L × D) (L × D) ℂ => reading b M ρ c)) ∧
+    (∀ k : ℕ, k ≤ 25 → ∀ (b : Bool) (c : ℝ), 0 < c → c ≤ 1 →
+      (powersetCard k univ).filter (fun M => Collision thin b M c) = failures k) ∧
+    (∀ k : ℕ, k ≤ 23 →
+      (failures k).card = 284 * Nat.choose 48 (64-k) + 912 * Nat.choose 44 (64-k)) := by
+  exact ⟨fun _ h hm b _ hc hc' _ _ _ => Small.injective25 hm h hc hc' b,
+    Small.same_masks,Small.loss_law⟩
 
 end AegisSubmission

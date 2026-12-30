@@ -2,9 +2,9 @@ version: "v0.4"
 project:
   name: "AEGIS Ω — Erasure Geometry and Quantum Recovery in the Snowflake 19 Walsh Frame"
   description: >-
-    Ten theorems connect a representation by capped prime weights to the
+    Thirteen theorems connect a representation by capped prime weights to the
     reconstruction of matrices on a 19-dimensional system with any finite
-    reference. They count the failing erasure masks through size 19, delimit
+    reference. They count the failing erasure masks through size 23, delimit
     the single-profile criterion, exhibit a collision at contrast 1/3 and
     prove that the fixed contrast 683/2048 works for every separating mask.
     They give multiple-contrast tests, a raw error bound and an exact test
@@ -12,7 +12,10 @@ project:
     A signed nullspace test characterizes conditional recovery for every
     pair of rank bounds, even with a finite reference. On one specified
     mask, rank four is identifiable against any competing state, and two
-    different rank-five states yield identical readings.
+    different rank-five states yield identical readings. For both channels
+    at every contrast in (0,1], the sets of masks causing physical
+    collisions equal the scalar failure sets through 25 erasures.
+    The first four generalized support sizes are 16, 24, 28 and 30.
   authors: ["Tarik Skalić"]
   responsible_maintainers: ["Tarik Skalić"]
   license: "Apache-2.0"
@@ -50,8 +53,8 @@ related_formalizations:
     note: "Pinned mathematical library on both sides of the comparison."
 status:
   scope: >-
-    The ten named Solution theorems and their dependencies. The separately
-    compiled Challenge has ten deliberate statement placeholders.
+    The thirteen named Solution theorems and their dependencies. The separately
+    compiled Challenge has thirteen deliberate statement placeholders.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -101,7 +104,7 @@ alignment:
       lean: "AegisSubmission.profile_iff"
       module: "Solution"
       status: "proved"
-    - source: "Erasure counts through size 19 and a minimal exceptional support of size 20"
+    - source: "Erasure counts through size 23 and a minimal exceptional support of size 20"
       lean: "AegisSubmission.erasure_spectrum"
       module: "Solution"
       status: "proved"
@@ -131,6 +134,18 @@ alignment:
       status: "proved"
     - source: "Simultaneous prime synthesis and the rank criterion for every mask and contrast"
       lean: "AegisSubmission.prime_rank_transfer"
+      module: "Solution"
+      status: "proved"
+    - source: "A support hierarchy with the first four positive bounds attained"
+      lean: "AegisSubmission.support_hierarchy"
+      module: "Solution"
+      status: "proved"
+    - source: "The 912 minimal supports of size 20 and uniqueness through 23 erasures"
+      lean: "AegisSubmission.small_erasures"
+      module: "Solution"
+      status: "proved"
+    - source: "Common physical and scalar failure sets through size 25 and counts through size 23"
+      lean: "AegisSubmission.physical_spectrum"
       module: "Solution"
       status: "proved"
 acknowledgements: >-
