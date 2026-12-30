@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AegisSubmission.prime_snowflake",
+    "AegisSubmission.profile_iff",
+    "AegisSubmission.erasure_spectrum",
+    "AegisSubmission.universal_contrast",
+    "AegisSubmission.calibration",
+    "AegisSubmission.joint_profiles"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,116 @@
+version: "v0.4"
+project:
+  name: "AEGIS Ω — Erasure Geometry and Quantum Recovery in the Snowflake 19 Walsh Frame"
+  description: >-
+    Six theorems connect a representation by capped prime weights to the
+    reconstruction of matrices on a 19-dimensional system with any finite
+    reference. They count the failing erasure masks through size 19, delimit
+    the single-profile criterion, exhibit a collision at contrast 1/3 and
+    prove that the fixed contrast 683/2048 works for every separating mask.
+    They give multiple-contrast tests, a raw error bound and an exact test
+    using at most 19 normalized profiles for all separating masks.
+  authors: ["Tarik Skalić"]
+  responsible_maintainers: ["Tarik Skalić"]
+  license: "Apache-2.0"
+repository:
+  role: "substantive-development"
+classification:
+  arxiv: ["math.CO", "quant-ph", "math.NT"]
+  msc2020: ["42C15", "05B20", "81P45", "11N13", "03B35"]
+sources:
+  - title: "AEGIS Ω — Snowflake 19"
+    authors: ["Tarik Skalić"]
+    type: "research notes"
+    location: "AEGIS-Snowflake-19-SOURCE.zip, Lean sources and transfer manuscript, December 2026"
+    id: "urn:sha256:6da7237ec6c92da634acce40d2d4ea99cefb2c95d6f4893a6c8e4bac3effed2b"
+    relationship: "adapts"
+    note: >-
+      The predecessor established the prime representation, the profile
+      mechanism and the first two mask counts. The current development
+      extends those results and makes the contrast quantifiers explicit.
+  - title: "AEGIS Ω — Erasure Geometry and Quantum Recovery in the Snowflake 19 Walsh Frame"
+    authors: ["Tarik Skalić"]
+    type: "companion manuscript"
+    location: "paper/snowflake19.tex"
+    relationship: "other"
+    note: "Exposition prepared with the Lean proof package. No separate publication is asserted."
+related_formalizations:
+  - id: "https://github.com/Aegis-Omega/AEGIS-Prime-Walsh/tree/90b3c4fd1ac79c091f0599a0a0a4c0efce0f354a"
+    relationship: "builds-on"
+    note: >-
+      Prime–Walsh supplies the arithmetic input. The retained AegisRobust
+      modules are identified in the source ledger. Earlier attributions are
+      given in NOTICE and provenance/Prime-Walsh.yaml.
+  - id: "https://github.com/leanprover-community/mathlib4/tree/31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+    relationship: "builds-on"
+    note: "Pinned mathematical library on both sides of the comparison."
+status:
+  scope: >-
+    The six named Solution theorems and their dependencies. The separately
+    compiled Challenge has six deliberate statement placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["ChatGPT/Codex", "Claude"]
+      framework: "Human-directed AEGIS mathematical development"
+      tool_setup: "Earlier arithmetic and finite Walsh developments in Lean 4 and Mathlib."
+      prompting_notes: "Earlier Prime–Walsh and Snowflake work provided the starting sources."
+    - method: "agent"
+      models: ["OpenAI Codex"]
+      framework: "Snowflake 19 proof development and verification"
+      tool_setup: "Lean 4, exact arithmetic, finite searches, proofs of the finite certificates, and local checks."
+      prompting_notes: >-
+        The project owner proposed prime_snowflake and profile_iff as the core
+        of a separate work. Agent work includes new proofs on support,
+        contrast selection, resonance and stability, as well as the drafting
+        of the manuscript and the preparation of this comparison.
+  notes: >-
+    Earlier AEGIS contributions span multiple sessions. Exact model versions
+    and individual authorship for every antecedent declaration are unknown.
+fidelity:
+  divergences: >-
+    The selected prime set is common. Individual capped laws are chosen after
+    prime deletion, separately for the required factor entries. The starting
+    cutoff in U may depend on r. The 22-erasure example is for a general
+    homogeneous mixer. The physical collision example has 44 erasures.
+    The 42-element bound concerns failure of a full linear rank test.
+    The lower conditioning bound concerns unnormalized entries. No claim
+    of noise-independent accuracy or experimental validation is made.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Local checks are reported separately. No external submission, registration or human review is asserted."
+alignment:
+  namespace: "AegisSubmission"
+  statements:
+    - source: "Prime synthesis with one common set and simultaneous masked recovery"
+      lean: "AegisSubmission.prime_snowflake"
+      module: "Solution"
+      status: "proved"
+    - source: "Joint support and the exact scope of the homogeneous profile test"
+      lean: "AegisSubmission.profile_iff"
+      module: "Solution"
+      status: "proved"
+    - source: "Erasure counts through size 19 and a minimal exceptional support of size 20"
+      lean: "AegisSubmission.erasure_spectrum"
+      module: "Solution"
+      status: "proved"
+    - source: "A contrast valid for all masks, a physical collision and an instability witness"
+      lean: "AegisSubmission.universal_contrast"
+      module: "Solution"
+      status: "proved"
+    - source: "Persistent collisions, multiple-contrast recovery and a blockwise decoder"
+      lean: "AegisSubmission.calibration"
+      module: "Solution"
+      status: "proved"
+    - source: "A simultaneous profile test in at most 19 coordinates for every separating mask"
+      lean: "AegisSubmission.joint_profiles"
+      module: "Solution"
+      status: "proved"
+acknowledgements: >-
+  The Lean and Mathlib communities, the Formal Conjectures Authors and the
+  contributors named in NOTICE. Earlier analytic work and antecedent AEGIS
+  results are attributed in the provenance records.

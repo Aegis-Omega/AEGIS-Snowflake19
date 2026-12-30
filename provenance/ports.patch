@@ -1,0 +1,102 @@
+--- a/VortexDoublingObservationV1.lean
++++ b/VortexDoublingObservationV1.lean
+@@ -1,8 +1,11 @@
+-import Mathlib.Data.ZMod.Basic
+-import Mathlib.NumberTheory.LegendreSymbol.Basic
+-import Mathlib.GroupTheory.OrderOfElement
+-import Mathlib.Tactic.Ring
+-import Mathlib.Tactic.NormNum
++module
++public import Mathlib.Data.ZMod.Basic
++public import Mathlib.NumberTheory.LegendreSymbol.Basic
++public import Mathlib.GroupTheory.OrderOfElement
++public import Mathlib.Tactic.Ring
++public import Mathlib.Tactic.NormNum
++
++@[expose] public section
+ 
+ /-!
+ # Observing modular doubling one bit at a time
+@@ -21,7 +24,7 @@
+ 
+ /-- The carry equals one exactly when doubling crosses the modulus. -/
+ def carry (x : Fin m) : Fin 2 :=
+-  ⟨2 * x.val / m, (Nat.div_lt_iff_lt_mul x.pos).2 (by omega)⟩
++  ⟨2 * x.val / m, (Nat.div_lt_iff_lt_mul x.pos).2 (Nat.mul_lt_mul_of_pos_left x.isLt (Nat.succ_pos 1))⟩
+ 
+ /-- Numerical value of the first k bits, including any leading zeroes. -/
+ def word (k : ℕ) (x : Fin m) : ℕ :=
+@@ -248,7 +251,7 @@
+ 
+ set_option maxRecDepth 4000 in
+ theorem orderOf_two : orderOf (2 : ZMod 101) = 100 := by
+-  apply orderOf_eq_of_pow_and_pow_div_prime (by decide) (by decide)
++  apply orderOf_eq_of_pow_and_pow_div_prime (by decide)
+   intro p hp hd
+   rw [show 100 = (2 * 5) ^ 2 by decide] at hd
+   have h : p = 2 ∨ p = 5 :=
+--- a/AbjadSnowflakePhase19.lean
++++ b/AbjadSnowflakePhase19.lean
+@@ -1,5 +1,8 @@
+-import Mathlib.NumberTheory.LegendreSymbol.Basic
+-import Mathlib.GroupTheory.OrderOfElement
++module
++public import Mathlib.NumberTheory.LegendreSymbol.Basic
++public import Mathlib.GroupTheory.OrderOfElement
++
++@[expose] public section
+ 
+ /-! Output observations along the nonzero doubling orbit modulo 19.
+ All statements concern arithmetic labels and the specified time update. -/
+@@ -57,11 +60,11 @@
+     intro x hx
+     obtain ⟨j, hj⟩ := coset_rep x hx
+     by_cases hs : IsSquare x
+-    · rw [if_pos hs]
+-      rw [if_pos ((ZMod.euler_criterion 19 hx).mp hs)] at hj
++    · rw [ite_eq_left hs]
++      rw [ite_eq_left ((ZMod.euler_criterion 19 hx).mp hs)] at hj
+       exact hj ▸ (hpow 1 (by decide) j.val).symm
+-    · rw [if_neg hs]
+-      rw [if_neg (fun he => hs ((ZMod.euler_criterion 19 hx).mpr he))] at hj
++    · rw [ite_eq_right hs]
++      rw [ite_eq_right (fun he => hs ((ZMod.euler_criterion 19 hx).mpr he))] at hj
+       exact hj ▸ (hpow 2 (by decide) j.val).symm
+   · intro hf t
+     have ht : (2 : ZMod 19)^t ≠ 0 := pow_ne_zero _ (by decide)
+--- a/AbjadSnowflakeSensor19.lean
++++ b/AbjadSnowflakeSensor19.lean
+@@ -1,4 +1,7 @@
+-import Mathlib.Data.ZMod.Basic
++module
++public import Mathlib.Data.ZMod.Basic
++
++@[expose] public section
+ 
+ /-! Binary sensors on the arithmetic labels modulo 19. The first bit is read
+ before the first doubling. A sensor is specified by the labels on which it emits true. -/
+--- a/AbjadSnowflake19.lean
++++ b/AbjadSnowflake19.lean
+@@ -1,11 +1,14 @@
+-import AbjadSnowflakePhase19
+-import AbjadSnowflakeSensor19
+-import Mathlib.Data.ZMod.Basic
+-import Mathlib.Data.Nat.Prime.Basic
+-import Mathlib.Tactic.Ring
+-import Mathlib.Tactic.NormNum
+-import Mathlib.Tactic.Linarith
+-import Mathlib.Tactic.LinearCombination
++module
++public import AbjadSnowflakePhase19
++public import AbjadSnowflakeSensor19
++public import Mathlib.Data.ZMod.Basic
++public import Mathlib.Data.Nat.Prime.Basic
++public import Mathlib.Tactic.Ring
++public import Mathlib.Tactic.NormNum
++public import Mathlib.Tactic.Linarith
++public import Mathlib.Tactic.LinearCombination
++
++@[expose] public section
+ 
+ /-! The axial lattice is embedded by (a,b) ↦ a + exp(iπ/3)b.
+ The finite patch is the full hexagonal ball of radius two. The choice to make

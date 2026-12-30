@@ -1,0 +1,449 @@
+% AEGIS Omega, Snowflake 19. Build with XeLaTeX, twice.
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=23mm,bottom=23mm,left=23mm,right=23mm,headheight=17pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{fontspec,amsmath,mathtools}
+\usepackage{unicode-math}
+\setmainfont{Noto Serif}[Scale=.947]
+\setsansfont{Noto Sans}[Scale=.94]
+\setmonofont{DejaVu Sans Mono}[Scale=.82]
+\setmathfont{Latin Modern Math}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,tabularx,array,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[unicode]{hyperref}
+\definecolor{Ink}{HTML}{142D43}
+\definecolor{Sea}{HTML}{006961}
+\definecolor{Flame}{HTML}{AC3F22}
+\definecolor{Quiet}{HTML}{465A6B}
+\definecolor{Rule}{HTML}{C6D5DA}
+\definecolor{Ice}{HTML}{EFF6F5}
+\hypersetup{colorlinks=true,linkcolor=Sea,urlcolor=Sea,pdftitle={Erasure Geometry and Quantum Recovery in the Snowflake 19 Walsh Frame},pdfauthor={Tarik Skalić}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{Sea}AEGIS Ω \quad\color{Quiet}\normalfont\sffamily\small Snowflake 19}
+\fancyhead[R]{\sffamily\footnotesize\color{Quiet}Harmonic analysis \enspace/\enspace Quantum information}
+\fancyfoot[L]{\sffamily\footnotesize\color{Quiet}Tarik Skalić \hspace{3mm}·\hspace{3mm} December 2026 \hspace{3mm}·\hspace{3mm} Working paper}
+\fancyfoot[R]{\sffamily\small\bfseries\color{Sea}\thepage}
+\renewcommand{\headrule}{\color{Rule}\hrule height .5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.3pt}
+\setlength{\emergencystretch}{14pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.18}
+\raggedbottom
+\newcommand{\pageheading}[3]{\clearpage\phantomsection\pdfbookmark[1]{#2}{#1}%
+  {\sffamily\small\bfseries\color{Sea}#1\hspace{3mm}\textbar\hspace{3mm}#3\par}
+  \vspace{1pt}{\sffamily\bfseries\fontsize{20}{24}\selectfont\color{Ink}#2\par}\vspace{4pt}}
+\newcommand{\head}[1]{\par\medskip{\sffamily\bfseries\color{Sea}#1}\par\nopagebreak}
+\newcommand{\note}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}%
+\noindent\colorbox{Ice}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par\smallskip}
+\newcommand{\lnk}[1]{{\ttfamily\color{Sea}\detokenize{#1}}}
+\newcommand{\proofs}[1]{\par\vfill{\color{Rule}\hrule height .45pt}\vspace{3pt}%
+  {\sffamily\footnotesize\color{Quiet}\textbf{Lean guide}\hspace{3mm}#1\par}}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F_2}\newcommand{\im}{\operatorname{im}}
+\newcommand{\wt}{\operatorname{wt}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\one}{\mathbf 1}\newcommand{\cc}{c_\star}
+\newcommand{\W}{\mathcal W}\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathsf E}\newcommand{\cU}{\mathsf U}
+\newcommand{\cv}[1]{{\sffamily\bfseries\color{Sea}#1}}
+\begin{document}\color{Ink}
+\phantomsection\pdfbookmark[1]{Main results}{main}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont Erasure Geometry and Quantum\\Recovery in the Snowflake 19\\Walsh Frame\par}
+\vspace{2mm}{\sffamily\large\color{Sea}Tarik Skalić\par}
+{\sffamily\small\color{Quiet}AEGIS Ω \quad·\quad Research manuscript with formal proofs in Lean 4\par}
+\head{Abstract}
+When does a set of surviving sensors determine a quantum state exactly when it determines a scalar signal? We study a $64\times19$ real Walsh frame whose column labels come from doubling modulo 19. Two channels have identical output populations before erasure and can differ on coherences. For the second channel, even a full-rank scalar measurement can lose a state at contrast $1/3$.
+\note{\textbf{One contrast for every mask.} Set $\cc=683/2048$. For either channel, a survivor set recovers the state at $\cc$ if and only if its restricted Walsh matrix has rank 19. The positive direction holds after conditioning on survival and with any finite reference system.}
+The guarantee at $\cc$ follows from an integral determinant, a factor $2^{30}$ forced by the Walsh labels, and the squarefree divisor $1365$ of $2048-683$. For each separating mask at most 42 contrasts in $(0,1]$ fail the full linear rank test. A concrete pair of states shows why exact recovery and accurate recovery require different estimates.
+
+\head{What is proved}
+\begin{tabularx}{\linewidth}{@{}p{36mm}X@{}}
+\toprule
+\cv{Prime synthesis} & A common prime set admits 49\% deletion relative to the full window. The state can then be encoded before any sensor mask or channel is specified.\\
+\cv{Erasure geometry} & A nonzero frame word has support at least 16. The next possible size is 20. All failing masks through size 19 are counted exactly.\\
+\cv{Single profiles} & We characterize the masks for which individual square profiles test every homogeneous diagonal operation. The uniform cutoff of 21 is sharp for this class.\\
+\cv{Calibration} & Four distinct positive settings suffice for raw states without a reference. Eight suffice for conditioned states with any finite reference.\\
+\bottomrule
+\end{tabularx}
+\medskip
+{\small\color{Quiet}Throughout, recovery uses all surviving matrix entries, including complex off-diagonal entries. Observing the 64 populations alone does not provide this information. The six formal statements and the scope of the supplementary calculation are listed on the final page.}
+
+
+\pageheading{01}{The nineteen columns}{GEOMETRY}
+Take the integer points $(a,b)$ with $\max(|a|,|b|,|a+b|)\le 2$. Number them by $a+8b$ in $L=\Z/19\Z$. The map is a bijection, as the left diagram shows. Rotation $(a,b)\mapsto(-b,a+b)$ multiplies the label by 8 since $8^2\equiv7\bmod19$.
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small]
+\begin{scope}[xshift=0cm,scale=.89]
+\foreach \a in {-2,...,2}{\foreach \b in {-2,...,2}{
+  \pgfmathtruncatemacro{\ok}{abs(\a+\b)}
+  \ifnum\ok<3
+    \pgfmathtruncatemacro{\id}{mod(38+\a+8*\b,19)}
+    \pgfmathtruncatemacro{\corner}{mod(\id*\id*\id,19)}
+    \def\fc{Ice}\def\lc{Ink}
+    \ifnum\id=0\def\fc{Ink}\def\lc{white}\fi
+    \ifnum\corner=8\def\fc{Sea}\def\lc{white}\fi
+    \ifnum\corner=11\def\fc{Sea}\def\lc{white}\fi
+    \node[circle,fill=\fc,text=\lc,draw=Sea!60,inner sep=0pt,minimum size=7.2mm]
+      at ({1.015*(\a+.5*\b)},{.88*\b}) {\id};
+  \fi}}
+\end{scope}
+\begin{scope}[xshift=7.7cm]
+\foreach \j in {0,...,5}{\coordinate (p\j) at ({90-60*\j}:1.84cm);}
+\foreach \i in {0,...,5}{
+  \draw[Sea,line width=.9pt] (0,0)--(p\i);
+  \pgfmathtruncatemacro{\n}{mod(\i+1,6)}
+  \pgfmathtruncatemacro{\m}{mod(\i+2,6)}
+  \draw[Ink!60,line width=.75pt] (p\i)--(p\n) (p\i)--(p\m);
+}
+\foreach \j in {0,...,5}{
+  \pgfmathtruncatemacro{\lab}{2^\j}
+  \node[circle,inner sep=0pt,fill=Ice,minimum size=7mm,draw=Sea] at (p\j) {\lab};
+}
+\node[circle,inner sep=0pt,fill=Ink,minimum size=7mm,text=white] at (0,0) {63};
+\end{scope}
+\node[font=\sffamily\footnotesize,text=Quiet] at (0,-2.57) {Sites in $L$. Green marks the six corners.};
+\node[font=\sffamily\footnotesize,text=Quiet] at (7.7,-2.57) {Seven flips and eighteen edges.};
+\end{tikzpicture}
+\end{center}
+Write $H=\F^6$ as the integers $0,\ldots,63$ in little-endian order, with addition $\oplus$. Let $\chi_h(s)=(-1)^{\langle s,h\rangle}$. For $x\in L$, put $x_j=8^jx\bmod 19$ in $[0,18]$ and take
+\[
+ e(x)_j=\one_{\{5,\dots,9\}}(x_j),\qquad 0\le j<6 .
+\]
+Equivalently the first two carries under doubling, most significant first, form the word $01$. This follows from $\lfloor 4x_j/19\rfloor=1$. In order $x=0,\ldots,18$ the labels are
+\[
+ 0,\;6,\;32,\;2,\;20,\;1,\;17,\;33,\;3,\;5,\;40,\;24,\;12,\;10,\;8,\;34,\;16,\;4,\;48 .
+\]
+They consist of zero, the six single bits, and every two-bit label except the three opposite pairs. Set $W_{sx}=\chi_{e(x)}(s)$, $A=W/8$, and $\W=\im W\subseteq\C^H$. Character orthogonality gives $W^*W=64 I$ and $A^*A=I$.
+
+\head{Why seven flips appear in a six-bit model}
+Use the directions $b_i=2^i$ for $0\le i<6$ and $b_6=63$. A nonconstant character changes sign under exactly two of these flips. Join the corresponding vertices by an edge. The resulting graph is $K_7$ minus three disjoint edges. Each edge determines one character. Its two endpoints will isolate the coefficient by a double difference.
+\proofs{\lnk{AbjadSnowflake19}, \lnk{AegisTransfer.Switch}, \lnk{frame_iso}, \lnk{Stars.star_data}.}
+
+\pageheading{02}{Where the primes enter}{SYNTHESIS}
+Fix $\varepsilon>0$. For all sufficiently large integers $r$, and then for all sufficiently large integers $U$ depending on $r$, define
+\[
+ \cP=\{p\text{ prime}\mid U<p\le U^{2+\varepsilon},\ p\equiv9239\pmod{18480}\}.
+\]
+The arithmetic input from Prime–Walsh gives one $T\subseteq\cP$ with $|T|>0.49|\cP|$. Erase any finite $F$ with $|F|\le0.49|\cP|$. Write $S=T\setminus F$ and $k=\lfloor0.49|\cP|\rfloor+1-|F|\ge1$. Each law used below satisfies
+\[
+ a_p=0\ (p\notin S),\qquad 0\le a_p\le1/k,\qquad \sum_{p\in S}a_p=1.
+\]
+\head{The arithmetic input}
+For $i\in H$ set $q_i=2\prod_{j=0}^5 b_j'{}^{\,i_j}$ with $b'=(2,4,3,5,7,11)$. For each $(p,i)$ the calibration chooses either $n\in[r^4,(r+1)^4]\cap\Z$ or $x\in[r^4,(r+1)^4+1]$. The vector $f_p$ has the corresponding coordinate
+\[
+  V_{p,q_i}(n)-V^0_{q_i}(n)\qquad\text{or}\qquad
+  x\big(R_{p,q_i}(x)-R^0_{q_i}(x)\big).
+\]
+Here $V,V^0,R,R^0$ denote precisely \lnk{volume}, \lnk{baseVolume}, \lnk{primeRem} and \lnk{baseRem} in the supplied statement layer. We use their established box theorem. At the chosen calibration, every real target $y$ of sup norm at most $R_r=\sqrt{r^4\log(r^4)}/7\,100\,000$ has $\sum_{p\in S}a_p f_p=y$ with one law for its 64 coordinates. There is no claimed explicit cutoff for $U$.
+
+\head{The sign correction}
+Let $e_3(x)_j=\one_{[3,11]}(x_j)$, $J=\{x:x^6=7\}=\{2,3,5,14,16,17\}$ and $\pi(x)=(-1)^{\one_J(x)}2x$ in $L$. For the cyclic right shift $R$ of six bits let $B=R+R^3+R^4$ over $\F$. Direct substitution gives
+\[
+ e(\pi x)=B e_3(x)\oplus \one_J(x)\,63,\qquad B^\top=R^2+R^3+R^5 .
+\]
+For $v\in[-1,1]^{19}$ place $R_r v_{\pi x}$ at index $e_3(x)\oplus \one_J(x)\,63$ of an otherwise zero vector $y$. The indices are distinct. Since $B63=63$, the normalized Walsh transform $\mathcal B$ of the resulting prime mixture satisfies
+\[
+ \frac{64}{R_r}\,\mathcal B\!\left(\sum_p a_p f_p\right)(B^\top s)
+ = \sum_x \chi_{e(x)}(s)\,v_x .
+\]
+Dropping the corner correction flips 192 signs. This is where the actual arithmetic coordinates enter the frame.
+\proofs{\lnk{h64_fixed}, \lnk{actualRead}, \lnk{switch_rule}, \lnk{switch_exact}, \lnk{scale_signal}.}
+
+\pageheading{03}{One signal needs 16 rows, a pair needs 24}{SUPPORT}
+A word is a function $z=Wv$ with $v\in\C^L$. Erasing $M\subseteq H$ leaves $V=H\setminus M$. Write $\operatorname{Sep}(M)$ if a word vanishing on $V$ must vanish everywhere. Equivalently, $\rk W_V=19$. A word is \emph{lone at $s$} when its restriction to $V$ is nonzero only at $s$. Such an $s$ is called a pivot.
+
+\head{A double difference reads a single coefficient}
+Let $\tau_i s=s\oplus b_i$ and $\Delta_i z=z-z\circ\tau_i$ for the seven directions on page 2. For an edge $ij$ with label $e(x)$,
+\[
+       \Delta_j\Delta_i z(s)=4\chi_{e(x)}(s)\,v_x .
+\]
+If $v_x\ne0$, each $j$-pair contains a nonzero value of $\Delta_i z$. Thus $|\supp\Delta_i z|\ge32$. Each $i$-pair meeting that support meets $\supp z$, so $|\supp z|\ge16$. A nonzero constant has support 64.
+
+\head{Two independent words}
+Let $z,w$ be independent and supported on $S$. Choose $z$ nonconstant and one active edge $ij$. Subtract a multiple of $z$ from $w$ so its coefficient on $ij$ is zero. The modified word is still nonzero and $\Delta_i w$ is $j$-invariant. Write $D_z=\supp\Delta_i z$, $D_w=\supp\Delta_i w$.
+\begin{itemize}\setlength\itemsep{2pt}
+\item If $D_w=\varnothing$, then $w$ is $i$-invariant. Each $i$-pair meeting $D_z$ requires at least one point of $S$, and each pair meeting $\supp w$ requires both. Hence $2|S|\ge |D_z|+|\supp w|\ge48$.
+\item Otherwise $|D_w|\ge32$ by the same edge argument. Every $j$-pair meets $D_z$ and any pair meeting $D_w$ lies entirely in $D_w$. Hence $|D_z\cup D_w|\ge(64+|D_w|)/2\ge48$. Each $i$-pair in that union uses at least one point of $S$, so $|S|\ge24$.
+\end{itemize}
+The bounds are sharp. For $X_j(s)=(-1)^{s_j}$ take $f=(1+X_0)(1+X_1)$ and $g=(1+X_0)(1+X_2)$. Both have support 16, their intersection has size 8, and their union has size 24. All frequencies are present in $e(L)$.
+\note{Two different pivots would give independent words on $M$ plus their two positions. Thus $|M|\le21$ guarantees at most one pivot. This statement uses the joint support of the pair.}
+\proofs{\lnk{read_edge}, \lnk{large_jump}, \lnk{independent_edge}, \lnk{proportional23}, \lnk{one_pivot21}.}
+
+\pageheading{04}{The gap between 16 and 20}{SUPPORT}
+\textbf{Lemma.} If $0\ne z\in\W$ and $m=|\supp z|\le19$, then $m=16$. We give a direct complex argument below. The formal proof uses an integral representative on the same support.
+
+\head{Only pairs can be active at a vertex}
+The derivative $\Delta_i z$ is twice the sum over the active edges incident to $i$. It has at most $2m\le38$ nonzero values. Three active edges would give at least 40. Indeed, flip their three other endpoints independently. On each resulting octet the sum takes the form $a\pm b\pm d\pm f$ with $b,d,f\ne0$. A real projection nonzero on all three coefficients, followed by sign choices, makes the three projected increments positive. The subsets producing zero then form an antichain of a three-element set, of size at most three. The eight octets give $8\cdot5=40$.
+A single active edge gives 64 nonzero values. For two active edges the coefficients must agree up to sign, since otherwise no cancellation occurs. At any active vertex $i$, therefore, $|\supp\Delta_i z|=32$, and its nonzero values are $\pm4a_i$ for one edge coefficient $a_i\ne0$.
+
+\head{Every nonzero value borders a zero}
+Fix an active vertex $i$ with other endpoints $j,k$. At least 16 of the $i$-pairs meet $\supp z$ through a nonzero derivative. Hence at most $m-16\le3$ points have $z(s)\ne0$ and $\Delta_i z(s)=0$. These points occur in $i$-pairs.
+Suppose all seven neighbours of $s\in\supp z$ are nonzero. If $\Delta_i z(s)\ne0$, flipping $j$ or $k$ makes the derivative zero. Otherwise choose two different flips outside $\{i,j,k\}$, both preserving zero. Either way we get two nonzero neighbours with zero derivative, in distinct $i$-pairs. This would require at least four such points, a contradiction.
+
+\head{Parseval forces a multiple of four}
+For each active $i$, at least $32-m\ge13$ of the 16 pairs with nonzero derivative cross from support to zero. Their supported endpoints have value $\pm4a_i$. Any two of these sets of endpoints intersect since $2\cdot13>19$. All active coefficients therefore equal $\pm a$ for one $a\ne0$. Every nonzero value is $\pm4a$ by the neighbour property. At any zero of $z$, the constant coefficient is an integer multiple of $a$. Applying Parseval to $z/a$ gives
+\[
+ 16m=64\sum_{x\in L}|v_x/a|^2,\qquad \sum_{x\in L}|v_x/a|^2\in\Z .
+\]
+The lower bound 16 now forces $m=16$.
+\proofs{\lnk{sparse_integer_bound}, \lnk{Stars.two}, \lnk{neighbour_zero}, \lnk{reduced_support}, \lnk{support_gap}.}
+
+\pageheading{05}{Counting the failing masks}{ENUMERATION}
+For a minimum word, Parseval on page 5 gives a sum of four integer squares equal to four. A single nonzero coefficient of magnitude two would have full support. We are left with four different labels and coefficients $\pm1$. At a nonzero position all four signed characters align. Translation by that position and an overall sign remove their signs. On the remaining 48 positions the four characters balance, so their product is $+1$. A nonconstant Walsh character takes $+1$ only 32 times. Thus the four labels have XOR zero.
+
+\head{Why the number is 71}
+On the seven-vertex graph, XOR zero means even degree at every vertex. A quartet containing label zero gives a triangle. A quartet of four nonzero labels gives a four-cycle. Removing three disjoint edges from $K_7$ leaves
+\[
+ \underbrace{\binom73-3\cdot5}_{20\ \mathrm{triangles}}
+ \quad+\quad
+ \underbrace{3\binom74-3\cdot2\binom52+\binom32\cdot2}_{51\ \mathrm{four\!-\!cycles}}
+ =71 .
+\]
+Each quartet is an affine binary plane $a+\{0,u,v,u\oplus v\}$. Its word is a character times $(1+\chi_u)(1+\chi_v)$. Translation selects any of four sign pairs, giving four masks of size 16.
+
+Distinct quartets cannot be parallel. Their union would contain an affine three-flat among labels of weight at most two. If $j$ coordinates vary and $k$ are fixed at one, their mean weight is $j/2+k$. Thus $j\ge3$, $k=0$ and $j\le4$. With three varying coordinates all eight strings occur, including weight three. With four varying coordinates all eight strings must have weight two, yet there are only six such strings. This also explains why the catalogue produces $71\cdot4=284$ distinct masks.
+
+\head{Counting supersets without overcounting}
+Two different minimum supports cannot share a containing mask of size at most 23 by the joint support bound. Through size 19 the gap lemma guarantees that every failing mask contains a minimum support.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Erased sensors $16+k$ & 16 & 17 & 18 & 19\\
+\midrule
+\rowcolor{Ice} Failing masks $284\binom{48}{k}$ & 284 & 13,632 & 320,352 & 4,912,064\\
+\bottomrule
+\end{tabular}
+\end{center}
+At size 20 take $(1+X_0)(1+X_1+X_2+X_4)$. The second factor vanishes for three of the eight sign triples. The support has size $4\cdot5=20$. All eight frequencies occur in the frame. A word on a proper subset would contradict the joint support bound. This mask is minimal and contains no quartet obstruction.
+\proofs{The code checks the catalogue directly. See \lnk{triples_covered}, \lnk{four19}, \lnk{failure_count}, \lnk{minimal20}.}
+
+\pageheading{06}{Two channels with identical populations}{QUANTUM READOUT}
+Let $D$ index any finite reference. A state is a positive semidefinite matrix $\rho$ of trace one on $L\times D$. Encode it as $Y=(A\otimes I_D)\rho(A\otimes I_D)^*$. The reference is left untouched throughout. All formulas below suppress a pair of reference indices.
+
+\head{From the prime set to an encoded state}
+Factor $\rho=QQ^*$. Its trace gives $\|Q\|_F^2=1$, so each real and imaginary entry is in $[-1,1]$. Apply page 3 to each real and imaginary column slice along $L$. Combining the two readings and dividing by eight realizes $C=(A\otimes I_D)Q$. Thus $CC^*=Y$ exactly. The common set $T$ precedes the choice of $D$, prime deletions, calibration and state. The $2|D|\cdot19|D|$ probability laws may differ. They all precede the choice of erased sensors, channel and contrast.
+
+\head{The channels}
+For $0<c\le1$, put $p_c(u)=((1+c)/2)^{6-\wt u}((1-c)/2)^{\wt u}$. With $P_c d(s)=\sum_u p_c(u)d(s\oplus u)$ define
+\[
+ \cU_c(Y)_{st}=\sum_u p_c(u)Y_{s\oplus u,t\oplus u},\qquad
+ \cE_c(Y)_{st}=
+ \begin{cases}
+ (P_c\diag Y)(s)& s=t,\\
+ c^3Y_{st}&s\ne t.
+ \end{cases}
+\]
+The first is a mixture of translations. The second mixes the identity with translations following dephasing on the sensor register. Indeed $p_c(0)\ge c^3$ by $(1+c)^2\ge4c$, leaving nonnegative weights after assigning $c^3$ to the identity. Apply erasure last, by retaining the $V\times V$ blocks. Write $R_{b,M,c}(\rho)$ for that raw output, with $b=\cU$ or $\cE$. When its trace is positive the conditioned output divides by this trace.
+
+\head{What scalar rank decides immediately}
+Translation multiplies each coefficient of $\rho$ under $\cU$ by $c^{\wt(e(x)\oplus e(y))}$ before applying the frame. All multipliers are nonzero, so separation implies injectivity. Conversely take a real $0\ne v\in\ker W_V$ and a coordinate vector $e_j'$ independent of $v$. The two pure states represented by $(w\pm i e_j')/\sqrt{1+\|w\|^2}$ collide. For $\cE$ take $w=v$. Their diagonal difference vanishes everywhere and their visible cross terms vanish. For $\cU$ take $w_x=v_x/c^{\wt(e(x)\oplus e(j))}$ to cancel the translation multiplier in the difference.
+\proofs{\lnk{prime_snowflake}, \lnk{simultaneous}, \lnk{evolve_formula}, \lnk{scalar_obstruction}, \lnk{common_obstruction}.}
+
+\pageheading{07}{When one profile suffices}{A SHARP TEST FOR ALL MASKS}
+A \emph{block} $Z$ has every row and column in $\W$. It is \emph{quiet} when $Z_{st}=0$ for distinct visible $s,t$. A \emph{pivot} is a visible index $s$ for which some $z\in\W$ satisfies $z|_V=\lambda e_s'$ with $\lambda\ne0$. Call $z$ a lone word. A mixer $T:\C^{64}\to\C^{64}$ need only satisfy $T(az)=aT(z)$ for complex scalars. Define
+\[
+\begin{array}{ll}
+\text{Sees} & T(|z|^2)|_V\ne 0\ \text{for every lone word }z,\\
+\text{Detects} & T(\diag Z)|_V=0\ \Longrightarrow\ Z=0\ \text{for every quiet block }Z.
+\end{array}
+\]
+Here $|z|^2$ is coordinatewise. Detection implies seeing by using $zz^*$. The converse has an exact geometric criterion.
+
+\note{\textbf{Profile theorem.} The two tests agree for every homogeneous mixer if and only if $W_V$ has rank 19 and there is at most one pivot. A single mixer suffices to test this condition, namely $T(d)(s)=\sum_{v\in V}d(v)$ at every $s$.}
+
+\head{Proof}
+If restriction is injective on words, it is injective on blocks by applying it twice. For a quiet block, every nonzero visible diagonal entry creates a pivot by its column. With at most one pivot, either the visible rectangle is zero, or it coincides with a nonzero scalar multiple of $zz^*$ on that rectangle. Injectivity extends the equality to all entries. Homogeneity now suffices.
+
+The indicated pooling mixer sees all lone words. If scalar restriction fails, an invisible word gives a nonzero undetected outer product. For two pivots choose lone words $z,w$, each normalized to equal 1 at its pivot. Then $zz^*-ww^*$ has a nonzero visible diagonal with sum zero. This proves both converses.
+
+\head{The threshold 21}
+Two lone words at different pivots are independent, with combined support at most $|M|+2$. The joint support bound excludes this when $|M|\le21$. To see sharpness, use $(1+X_0)(1+X_1)$ and $(1+X_0)(1+X_2)$. Erase their joint support except sensors 4 and 2, respectively. This leaves two pivots and erases 22 sensors. A nonzero invisible word would form an independent pair with the first word on at most 23 sites, a contradiction.
+
+For $\cE_c$, $P_c$ sees each lone word since $p_c(0)>0$. Thus every separating mask of size at most 21 works for both channels. The example at 22 concerns the class of \emph{all} homogeneous mixers. Its pooling failure alone gives no failure for $P_c$.
+\proofs{\lnk{profile_iff}, \lnk{profile_all}, \lnk{one_pivot21}, \lnk{boundary22}.}
+
+
+\pageheading{08}{An exact test with at most 19 columns}{JOINT PROFILES}
+Fix any separating mask and let $P\subseteq V$ be its pivot set. For $i\in P$ let $w_i\in\W$ be the unique word with $w_i|_V=e_i'$. These words are linearly independent by restriction, so $p=|P|\le19$. Both the pivots and the words depend only on the mask.
+
+\head{A basis for everything the off-diagonal observations miss}
+For every quiet block there is an exact expansion on the whole sensor set,
+\[
+        Z=\sum_{i\in P}a_i w_i w_i^*,\qquad a_i=Z_{ii}.
+\]
+Indeed, if $Z_{ii}\ne0$ for a visible $i$, column $i$ witnesses a pivot. The two sides agree on the visible rectangle. Both are blocks since the Walsh space is closed under complex conjugation. Applying scalar separation in each coordinate proves equality. The converse holds for all complex coefficients.
+
+\note{\textbf{Joint profile theorem.} For any mixer $T$, detection is equivalent to the following implication for all $a\in\C^P$,
+\[
+          T\Big(\sum_{i\in P} a_i |w_i|^2\Big)\big|_V=0
+               \quad\Longrightarrow\quad a=0 .
+\]
+Even homogeneity can be dropped for this simultaneous test. For nonlinear $T$ this is a statement about vanishing, not pairwise injectivity.}
+
+\head{Both directions for the physical linear response}
+Take $c\ne0$. If the $\cE_c$ response vanishes, the encoded block is quiet and its diagonal passes through $P_c$. Conversely any quiet block is realized by a source matrix. Indeed $Q=AA^*$ fixes every word, and $Q$ is real symmetric. Thus $QZQ=Z$, so $X=A^*ZA$ gives $AXA^*=Z$. This proves
+\[
+\begin{aligned}
+\text{the linear response is injective}
+   &\iff \rk H_{V,P}(c)=p,\\
+H_{V,P}(c)_{si}&=(P_c|w_i|^2)(s),\quad s\in V,\ i\in P .
+\end{aligned}
+\]
+In fact the nullities agree, by the displayed expansion and its inverse. This also tests each block of a finite reference. Whether a kernel vector can occur as a difference of states additionally depends on its trace.
+
+\head{Computing the pivots}
+Choose 19 independent visible rows $J=W_I$. A pivot must belong to $I$ since a word vanishing there is zero. The candidate for $i\in I$ is $WJ^{-1}e_i'$. Retain the column exactly when it vanishes at all extra visible rows. This gives the smaller test directly from the scalar frame.
+\proofs{\lnk{joint_profiles}, \lnk{count_pivots}, \lnk{decomposition}, \lnk{realizes}, \lnk{regular_iff}.}
+
+
+\pageheading{09}{A single contrast for every mask}{INTEGRAL DETERMINANTS}
+Let $M$ separate and choose 19 visible rows $I$ with $J=W_I$ nonsingular. Multiply the response of $\cE_c$ on a reference block by 64 and write it as a matrix on ordered pairs of indices. Retain just the rows in $I\times I$. For $c\ne0$, divide each off-diagonal row by $c^3$. The resulting determinant $p(c)$ is integral as a polynomial and
+\[
+ p(1)=\det(J\otimes J)=(\det J)^{38}\ne0 .
+\]
+A nonzero value suffices for injectivity. More observations may still recover the source when this particular minor vanishes.
+
+\head{A weighted expansion}
+Only the 19 diagonal rows depend on $c$. With $h_{xy}=e(x)\oplus e(y)$, row $s$ has entries $\chi_{h_{xy}}(s)c^{\wt h_{xy}}$. Expand that row as
+\[
+ \sum_{h\in H} c^{\wt h}\chi_h(s)\,
+              (\one_{\{h=h_{xy}\}})_{x,y\in L}.
+\]
+Repeated choices of a label give proportional rows and zero determinant. Every surviving term uses 19 distinct labels of weight at most 4. Their total weight is at least $0+6+12\cdot2=30$ and at most $15\cdot4+4\cdot3=72$. Therefore
+\[
+          p(c)=c^{30}q(c),\qquad q\in\Z[c],\quad\deg q\le42.
+\]
+For each mask the exceptional set of nonzero contrasts is contained in the roots of $q$. In particular all exceptions are algebraic and there are at most 42, even though the full response has 361 columns.
+
+\head{Choosing a rational contrast before seeing the mask}
+The labels form a down-set. Replace each column of $J$ by the sum of columns indexed by its subsets. This triangular operation has determinant one. The column of label $h$ becomes $2^{\wt h}$ times the indicator of $s\mathbin{\&}h=0$, where $\&$ denotes bitwise intersection. Calling this zero-one matrix $B$, we have
+\[
+ \det J=2^{30}\det B,\qquad 1\le|\det B|\le
+ \left\lfloor 19^{19/2}/2^{30}\right\rfloor=1309
+\]
+by Hadamard's inequality. If $p(a/b)=0$ with $b>0$, any odd squarefree divisor $d$ of $a-b$ coprime to $b$ divides $p(1)$ by clearing denominators. Thus $d\mid\det B$, ruling out $d>1309$.
+
+\note{$2048-683=1365=3\cdot5\cdot7\cdot13$. Hence $\cc=683/2048$ works for \emph{every} separating mask. No search through the $2^{64}$ masks is required.}
+\proofs{\lnk{weight_window}, \lnk{reduce_minor}, \lnk{det_at_one}, \lnk{short_det}, \lnk{safe}, \lnk{finite_exceptions}.}
+
+
+\pageheading{10}{Twenty live sensors and a resonance}{EXACT EXAMPLE}
+Use the following 19 rows in this order, with indices starting at zero,
+\[
+ I=(0,18,27,23,30,2,11,37,44,53,60,32,41,49,56,5,12,38,47).
+\]
+Retain one more sensor, $V=I\cup\{16\}$. Here $J=W_I$, $\det J=2^{34}$ and $K=8J^{-1}$ has integer entries. The extra row satisfies $W_{16}=W_0+W_{18}-W_2$. Accordingly $P=I\setminus\{0,18,2\}$ has 16 pivots.
+
+\head{An invisible matrix}
+The supplement gives an integral symmetric $G$ of trace zero with $G_{5,15}=18$. Its visible off-diagonal entries after encoding are zero. For each $s\in V$ the following polynomial vanishes at $1/3$,
+\[
+       d_s(G;c)=\sum_{x,y} W_{sx}W_{sy} c^{\wt h_{xy}}G_{xy}.
+\]
+The two states $(I_{19}\pm G)^2/6971$ have equal raw outputs at $1/3$, since $19+\tr(G^2)=6971$ and their difference equals $4G/6971$. The Lean proof uses the common trace for normalization. At this mask $\cU_c$ is injective for all positive $c$.
+
+\head{Why no other positive contrast up to one fails here}
+This part is an exact arithmetic supplement. If $X$ is invisible, put $JXJ^\top=\diag t$. Then $64X=K(\diag t)K^\top$, and the extra off-diagonal observations force $t_0=t_1=t_5=0$. With $k_i$ the columns of $K$, form
+\[
+        H(c)_{ri}=d_{I_r}(k_i k_i^\top;c),\qquad r,i=0,\ldots,18.
+\]
+Up to a scalar, this is the square profile matrix for rows $I$ alone. We must have $H(c)t=0$. Since $t_0=0$, nonzero $t$ requires both $\det H$ and the minor deleting row and column zero to vanish.
+
+Their primitive polynomial gcd over the rationals is
+\[
+            c^{28}(c+1)^7(3c-1)(c^3-c^2-c-1).
+\]
+The cubic is strictly negative on $(0,1]$. Each matrix entry has degree at most four, so 77 and 73 distinct integer evaluations suffice for the two determinants. The supplement uses fraction-free elimination, exact interpolation, extra check points and the Euclidean algorithm.
+
+\note{The 19-row determinant by itself changes sign between $37/66$ and $171/305$. That root is discarded by the twentieth row. A single minor can overstate the set of bad contrasts.}
+\proofs{\lnk{Resonance.physical_failure} proves the physical collision. The uniqueness calculation uses \lnk{supplement/resonance.py}.}
+
+
+\pageheading{11}{The first invisible pair has rank five}{A PHYSICAL THRESHOLD}
+Keep the mask of Section 10. At $c=1/3$ every entry of the $20\times16$ joint profile matrix is strictly positive. Nevertheless its rank is 15. One can check this using a nonzero minor of size 15 and the following explicit dependence. In the table the row labels refer to the \emph{sensor numbers}. Unlisted coordinates have weight zero.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Positive sensors & 23 & 37 & 60 & 49 & 12\\
+Negative sensors & 30 & 44 & 53 & 56 & 5\\
+\rowcolor{Ice}\textbf{Weight on each side} & 2 & 5 & 1 & 7 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $b^\pm\in\R^{19}$ be the two nonnegative vectors, ordered as $I$. The equality of readings has a particularly small witness,
+\[
+  X_\pm=K\diag(b^\pm)K^\top,\qquad
+  \tr X_+=\tr X_-=254,\qquad X_+-X_-=2G.
+\]
+Both $X_\pm$ have rank five since $K$ is invertible. The states $X_\pm/254$ differ by $G/127$ and yield exactly the same raw reading. Inspecting each profile separately would miss the cancellation.
+
+\head{Uniqueness below rank five}
+The kernel on a single complex block is precisely $\C G$, by the rank calculation and the joint profile theorem. The congruence $JGJ^\top=32\diag(b^+-b^-)$ gives inertia $(5,5,9)$. If two distinct positive semidefinite matrices have the same raw measurement, their difference is a nonzero real multiple of $G$. Each matrix has rank at least five: on the positive subspace of the difference the first matrix is positive definite, and on the negative subspace the second is positive definite.
+
+This argument extends to \emph{any} finite reference. Apply the single-block result for each pair of reference indices. A nonzero Hermitian difference must be $G\otimes T$ for a nonzero Hermitian $T$. Restrict to an eigenvector of $T$ with nonzero eigenvalue. The compressed difference is a nonzero real multiple of $G$, and compression cannot raise rank.
+
+\note{\textbf{Sharp conclusion.} A state of rank at most four is unique even among competitors of unrestricted rank. This holds for conditioned readings too. Equality after conditioning gives equal raw readings after a positive rescaling, and input trace one removes that rescaling. Tensoring the rank-five pair with any pure reference state preserves its rank and its collision.}
+\proofs{The rank threshold uses the joint profile theorem and exact matrix data. See the proof-status table for the scope of formal verification.}
+
+
+\pageheading{12}{Calibration and stability}{WHAT THE RECONSTRUCTION COSTS}
+Consider the second channel. For one block $X$, let $D(c)$ be the response matrix multiplied by 64, with rows indexed by $H\times H$ and columns by $L\times L$. Set erased rows to zero. Its visible entries are
+\[
+ D_{(s,t),(x,y)}(c)=W_{sx}W_{ty}
+  \begin{cases}
+      c^{\wt h_{xy}},& s=t,\\
+      c^3,&s\ne t .
+  \end{cases}
+\]
+Write $y$ for a vector of raw entries. At every contrast of full column rank, including $\cc$ for a separating mask, a single decoder $B_c$ serves all reference blocks,
+\[
+      B_c=64(D(c)^*D(c))^{-1}D(c)^*,\qquad
+      |(B_c y)_{xy}-X_{xy}|
+      \le \delta \sum_{s,t}|(B_c)_{(x,y),(s,t)}|.
+\]
+Here the input error bound is $\|y-D(c)\operatorname{vec}X/64\|_\infty\le\delta$. This is the triangle inequality applied to a left inverse. It refers to errors in the raw entries.
+
+\head{Four or eight distinct settings}
+Suppose $W_V$ has full column rank. Before normalization, each entry has degree at most four in $c$. At $c=0$ the diagonal for a reference-free state is $1/64$ on visible sensors, and off-diagonal entries vanish. Thus equal raw readings at four distinct settings in $(0,1]$ give five points of agreement, including zero. Evaluation at one recovers the state.
+
+For conditioned outputs cross-multiply by the two survival masses. Each difference polynomial now has degree at most eight. Again zero gives one comparison for free. Eight settings suffice. For a finite reference, first sum the diagonal reference blocks to take the partial trace. This commutes with the readout and preserves its mass. The reference-free argument recovers the marginal, hence the survival masses coincide at every measured contrast. Equality of the raw outputs at these settings then determines each block by interpolation. Conversely a nonseparating mask admits a fixed pair colliding at every setting.
+
+\head{A necessary amplification}
+At the mask of Section 10, $\cc-1/3=1/6144$. For the two states constructed there, the ratio of the discrepancy at source entry $(5,15)$ to the largest raw entry discrepancy at $\cc$ is
+\[
+       \frac{2533274790395904}{18466435603}>137182.
+\]
+Any exact inverse must account for this amplification. The arithmetic choice of contrast alone does not control numerical conditioning.
+\proofs{\lnk{calibration}, \lnk{raw_four}, \lnk{normalized_eight}, \lnk{perturbation}, \lnk{Resonance.witness}.}
+
+
+\pageheading{13}{What the formal package certifies}{PROOF MAP}
+The target namespace is \lnk{AegisSubmission}. The two entry points are \lnk{prime_snowflake} for the arithmetic realization and \lnk{profile_iff} for the geometry of the diagonal data. The last row gives the simultaneous replacement for the single-profile test.
+
+\begin{tabularx}{\linewidth}{@{}p{45mm}X@{}}
+\toprule
+\cv{Lean declaration} & \cv{Scope}\\
+\midrule
+\lnk{prime_snowflake} & A common set of primes, lawful weights after prime deletion, exact encoding, and identification after sensor erasure under the stated conditions.\\
+\lnk{profile_iff} & Joint support, the sharp cutoff for all homogeneous mixers on separating masks, and the pooling counterexample.\\
+\lnk{erasure_spectrum} & The support gap, exact enumeration through 19 erasures, and a minimal 20-erasure failure.\\
+\lnk{universal_contrast} & The 42-exception bound, arithmetic safety test, dyadic contrast, physical collision at $1/3$, and strict amplification lower bound.\\
+\lnk{calibration} & Persistent failure, raw and conditioned tests, and a decoder with an entrywise error bound.\\
+\lnk{joint_profiles} & At most 19 normalized profiles suffice. The vanishing test works for arbitrary mixers. For the second lift it is equivalent to full linear injectivity whenever $c\ne0$.\\
+\bottomrule
+\end{tabularx}
+
+\head{Scope of the supplementary calculations}
+The determinant gcd, the reduced ranks at $1/3$, the rank-five pair and the proof of minimal rank in Sections 10 and 11 go beyond these six Lean statements. The supplementary program uses integer and rational arithmetic. The implications for generic matrices, signs and reference systems are explained in the text. All channels here are specified mathematical maps. No experiment or physical implementation is assumed.
+
+\head{Sources and attribution}
+{\small
+[1] T. Skalić, \emph{Robust Prime-Weighted Representations in Arithmetic and Walsh Coordinates}, AEGIS Prime–Walsh, \href{https://github.com/Aegis-Omega/AEGIS-Prime-Walsh/tree/90b3c4fd1ac79c091f0599a0a0a4c0efce0f354a}{source revision 90b3c4fd}. The accompanying \lnk{NOTICE} and \lnk{provenance/Prime-Walsh.yaml} preserve the earlier mathematical credits and code origins.
+
+[2] T. Skalić, \emph{AEGIS Ω — Snowflake 19}, December 2026, source archive identified in \lnk{formalization.yaml}. This includes the Abjad observation, the Snowflake frame and channel constructions following AEGIS Quantum 56.
+
+[3] The Lean and Mathlib communities. Lean 4.37.0-rc1 and \href{https://github.com/leanprover-community/mathlib4/tree/31ce06eaadf4a200c0e1407c5f10953cf606b8f8}{Mathlib revision 31ce06ea}. The development uses their libraries for finite sums, linear algebra, complex analysis and number theory.
+}
+\proofs{This working manuscript and the new formal development were prepared with Codex assistance. Machine verification concerns the specified mathematical statements.}
+\end{document}

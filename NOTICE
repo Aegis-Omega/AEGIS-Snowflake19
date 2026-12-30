@@ -1,0 +1,49 @@
+AEGIS Ω · Snowflake 19. Transfer of prime-weighted representations to quantum blocks.
+Copyright 2026 AEGIS Ω contributors. New proof sources licensed under Apache-2.0.
+
+Ported AEGIS Abjad and Snowflake files are identified in PORTS.tsv. AEGIS Quantum 56,
+page 2, supplies the finite channel formulas. No proof object from that PDF is imported.
+The original notice below applies to the Prime–Walsh modules retained here. The
+names of documents and delivery files in that notice refer to that earlier release.
+Their attribution file is provided as provenance/Prime-Walsh.yaml. ORIGINS.tsv
+covers the original regrouping. The AegisRobust.Gram module is not part of this subset.
+
+AEGIS Ω — Robust Prime-Weighted Representations in Arithmetic and Walsh Coordinates
+Copyright 2026 AEGIS Ω contributors
+Copyright 2026 The Formal Conjectures Authors
+
+This distribution includes material from the AEGIS Arithmetic, Corners, Peaks,
+Levels and Forms source packages and two analytic inputs carried with Arithmetic.
+See ORIGINS.tsv for original module names and SHA-256 identifiers. The files were
+selected at declaration granularity, regrouped, and adapted to Lean's module
+system. Headers were consolidated. The interface and wrapper names are new.
+The proof sources and the adaptation are distributed under the accompanying
+Apache License, Version 2.0.
+
+The following original modules carry The Formal Conjectures Authors notice.
+
+  AegisDiscreteZLV1
+  AegisDyadicCRTV1
+  AegisGqAnalyticV1
+  AegisGqLaplaceV1
+  AegisGqSeriesV1
+  AegisMeshZLV1
+  AegisObstructionZLV1
+  AegisTwistDensityV1
+  AegisTwistMeanV1
+  AegisTwistPairsV1
+  AegisTwistStripV1
+  FormalConjecturesUtil.AegisQ20.AegisDirichletThetaV1
+  FormalConjecturesUtil.AegisQ20.AegisPolyaVinogradovV1
+
+The AEGIS source notes in AegisLandauZLShimV1 identify entL, quadTwist, Gq,
+lamK, lamSum and primeRem as having the same mathematical bodies as definitions
+in the work of Alpöge and collaborators. AegisTwistStripV1 acknowledges the
+quadratic twist and the Mellin transform of a truncated Möbius theta series
+in grh-lean, Analytic/QuadraticTwist. See the related formalization listed
+in formalization.yaml for a reference. These credits apply to the mathematical
+ideas and definitions. No external proof library from that project is imported.
+
+Mathlib, Lean, and their respective dependencies are external prerequisites
+and retain their own licenses. The accompanying manuscript is supplied as
+a draft for author review.

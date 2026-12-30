@@ -1,0 +1,174 @@
+name = "AegisSnowflake19"
+version = "0.1.0"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+
+[[lean_lib]]
+name = "AegisRobust"
+roots = [
+  "AegisRobust.Statement",
+  "AegisRobust.CharacterSums",
+  "AegisRobust.Theta",
+  "AegisRobust.Density",
+  "AegisRobust.Supply",
+  "AegisRobust.Tracks",
+  "AegisRobust.Arithmetic",
+  "AegisRobust.Bands",
+  "AegisRobust.Motion",
+  "AegisRobust.Corners",
+  "AegisRobust.Peaks",
+  "AegisRobust.Levels",
+  "AegisRobust.Directions",
+  "AegisRobust.Extremal",
+  "AegisRobust.Mixtures",
+  "AegisRobust.Forms"
+]
+moreLeanArgs = ["--trust=0", "-j1", "--tstack=400000", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AegisTransfer"
+roots = [
+  "AegisTransfer.Geometry",
+  "AegisTransfer.Walsh",
+  "AegisTransfer.Rigidity",
+  "AegisTransfer.Tensor",
+  "AegisTransfer.Primes",
+  "AegisTransfer.Readout",
+  "AegisTransfer.Columns",
+  "AegisTransfer.Synthesis",
+  "AegisTransfer.Window",
+  "AegisTransfer.Certificate",
+  "AegisTransfer.Erasures",
+  "AegisTransfer.Switch",
+  "AegisTransfer.Triangular",
+  "AegisTransfer.Optimal",
+  "AegisTransfer.Decoder",
+  "AegisTransfer.Unified",
+  "AegisTransfer.Coherent",
+  "AegisTransfer.Phase",
+  "AegisTransfer.Condition",
+  "AegisTransfer.Quadrature",
+  "AegisTransfer.Reconstruction",
+  "AegisTransfer.Diameter",
+  "AegisTransfer.Modes",
+  "AegisTransfer.Evolution",
+  "AegisTransfer.Words",
+  "AegisTransfer.Support",
+  "AegisTransfer.Singleton",
+  "AegisTransfer.Blocks",
+  "AegisTransfer.Criterion",
+  "AegisTransfer.Walk",
+  "AegisTransfer.TwoLifts",
+  "AegisTransfer.Positive",
+  "AegisTransfer.Channels",
+  "AegisTransfer.Edge",
+  "AegisTransfer.Limits",
+  "AegisTransfer.Patterns.Incidence",
+  "AegisTransfer.Patterns.Sparse",
+  "AegisTransfer.Patterns.Vertices",
+  "AegisTransfer.Patterns.Derivatives",
+  "AegisTransfer.Patterns.RankTwo",
+  "AegisTransfer.Patterns.Return",
+  "AegisTransfer.Patterns.Profiles",
+  "AegisTransfer.Patterns.Universal",
+  "AegisTransfer.Patterns.Integer",
+  "AegisTransfer.Patterns.Energy",
+  "AegisTransfer.Patterns.Four",
+  "AegisTransfer.Patterns.Catalogue",
+  "AegisTransfer.Patterns.Plane",
+  "AegisTransfer.Patterns.Directions",
+  "AegisTransfer.Patterns.Bands",
+  "AegisTransfer.Patterns.Count",
+  "AegisTransfer.Patterns.Reading",
+  "AegisTransfer.Result",
+  "AegisTransfer.Patterns.EndToEnd",
+  "AegisTransfer.Patterns.Stars",
+  "AegisTransfer.Patterns.Octants",
+  "AegisTransfer.Patterns.Pairs",
+  "AegisTransfer.Patterns.Exposed",
+  "AegisTransfer.Patterns.Gap",
+  "AegisTransfer.Patterns.Spectrum",
+  "AegisTransfer.Patterns.Twenty",
+  "AegisTransfer.Patterns.Pooling",
+  "AegisTransfer.Patterns.TwentyTwo",
+  "AegisTransfer.Patterns.Contrasts",
+  "AegisTransfer.Patterns.Normalized",
+  "AegisTransfer.Patterns.Anchor",
+  "AegisTransfer.Patterns.Marginal",
+  "AegisTransfer.Patterns.Calibrations",
+  "AegisTransfer.Patterns.Resonance",
+  "AegisTransfer.Patterns.NullBlock",
+  "AegisTransfer.Patterns.Physical",
+  "AegisTransfer.Patterns.Response",
+  "AegisTransfer.Patterns.Discriminant",
+  "AegisTransfer.Patterns.Selection",
+  "AegisTransfer.Patterns.Minor",
+  "AegisTransfer.Patterns.ExponentRange",
+  "AegisTransfer.Patterns.Reduced",
+  "AegisTransfer.Patterns.Exceptions",
+  "AegisTransfer.Patterns.Content",
+  "AegisTransfer.Patterns.Hadamard",
+  "AegisTransfer.Patterns.ArithmeticGuard",
+  "AegisTransfer.Patterns.Recovery",
+  "AegisTransfer.Patterns.Reconstruction",
+  "AegisTransfer.Patterns.Sensitivity",
+  "AegisTransfer.Patterns.Separation",
+  "AegisTransfer.Patterns.Network",
+  "AegisTransfer.Patterns.Realizes"
+]
+moreLeanArgs = ["--trust=0", "-j1", "--tstack=320000", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "VortexDoublingObservationV1"
+roots = [
+  "VortexDoublingObservationV1"
+]
+moreLeanArgs = ["--trust=0", "-j1", "--tstack=320000", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AbjadSnowflakePhase19"
+roots = [
+  "AbjadSnowflakePhase19"
+]
+moreLeanArgs = ["--trust=0", "-j1", "--tstack=320000", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AbjadSnowflakeSensor19"
+roots = [
+  "AbjadSnowflakeSensor19"
+]
+moreLeanArgs = ["--trust=0", "-j1", "--tstack=320000", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AbjadSnowflake19"
+roots = [
+  "AbjadSnowflake19"
+]
+moreLeanArgs = ["--trust=0", "-j1", "--tstack=320000", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SnowflakeStatement"
+roots = [
+  "SnowflakeStatement.Arithmetic",
+  "SnowflakeStatement.Geometry",
+  "SnowflakeStatement.Frame",
+  "SnowflakeStatement.Channel",
+  "SnowflakeStatement.Signals",
+  "SnowflakeStatement.Observation",
+  "SnowflakeStatement.Erasures",
+  "SnowflakeStatement.Tests",
+  "SnowflakeStatement.Profiles"
+]
+moreLeanArgs = ["--trust=0", "-j1", "--tstack=320000", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "Challenge"
+moreLeanArgs = ["--trust=0", "-j1", "--tstack=320000", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false"]
+
+[[lean_lib]]
+name = "Solution"
+moreLeanArgs = ["--trust=0", "-j1", "--tstack=320000", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-DwarningAsError=true"]

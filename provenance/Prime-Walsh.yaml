@@ -1,0 +1,122 @@
+version: "v0.4"
+project:
+  name: "AEGIS Ω — Robust Prime-Weighted Representations in Arithmetic and Walsh Coordinates"
+  description: >-
+    A common set of primes allows up to 49 percent of the full prime window
+    to be erased. After erasure, one capped probability law realizes a target
+    exactly at an anchor in a quartic cell and tracks all subsequent choices
+    in that cell in arithmetic and normalized Walsh coordinates. Separate
+    results give sparse exact representations, two sharp constants and a
+    theorem for finite lists of distinct effective levels.
+  authors: ["Tarik Skalić"]
+  responsible_maintainers: ["Tarik Skalić"]
+  license: "Apache-2.0"
+repository:
+  role: "substantive-development"
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11N13", "11L40", "52A20", "42C10", "03B35"]
+sources:
+  - title: "Jedna raspodjela za 64 aritmetička očitanja i 64 Walshova kanala"
+    authors: ["Tarik Skalić"]
+    type: "research notes"
+    location: "AEGIS-Forms-437-2812.zip, DOKAZ.md, sections 1–4, 28 December 2026"
+    id: "urn:sha256:9b9e389aed2f0edd1dd40dff8e6b798ba9e9d767559b6caeb85037f50c83f793"
+    relationship: "adapts"
+    note: >-
+      AEGIS's own record of this construction, circulated with the original Lean files.
+      The supplied development extracts the five results from that work.
+      The conditional polynomial threshold in section 5 is outside this submission.
+  - title: "AEGIS Ω — Robust Prime-Weighted Representations in Arithmetic and Walsh Coordinates"
+    authors: ["Tarik Skalić"]
+    type: "companion manuscript"
+    location: "paper/prime-walsh.tex"
+    relationship: "other"
+    note: "Exposition of the five extracted Lean statements and the proof. No separate prior publication is asserted."
+related_formalizations:
+  - id: "urn:sha256:1552c9c9c388bd2200be7d7b1cd7ebf4dd7248f3aeab7b0cdec6d86f8169154d"
+    relationship: "builds-on"
+    note: "AEGIS Arithmetic 437. Includes the two Q20 analytic inputs in the local closure."
+  - id: "urn:sha256:a6269cd0c1573fda965c5efbc7840b9911bc4bb0865b6f22a9a9849c518f9e03"
+    relationship: "builds-on"
+    note: "AEGIS Corners 437."
+  - id: "urn:sha256:19e35f2aacfe136049ab83bf804a4e600757696c7c5c2b9c641f0a3920e5dc3d"
+    relationship: "builds-on"
+    note: "AEGIS Peaks 437."
+  - id: "urn:sha256:1349302278d5391d7e98681b8826e84d1541911f6da814cb1b66664f99429a28"
+    relationship: "builds-on"
+    note: "AEGIS Levels 437."
+  - id: "urn:sha256:9b9e389aed2f0edd1dd40dff8e6b798ba9e9d767559b6caeb85037f50c83f793"
+    relationship: "adapts"
+    note: "AEGIS Forms 437. The five original proofs are preserved in the namespace AegisOmega.KernelMean.Packet.Dyadic."
+  - id: "https://github.com/leanprover-community/riemann-hypothesis/tree/d27f71347abceb76cd37dc8a5fccbe556ec2be90"
+    relationship: "other"
+    note: >-
+      Related work by Alpöge and collaborators. The AEGIS sources credit
+      the quadratic twist and truncated Möbius theta idea and record six
+      matching mathematical definitions. There is no import of that library.
+  - id: "https://github.com/leanprover-community/mathlib4/tree/31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+    relationship: "builds-on"
+    note: "Pinned Lean library used by both sides."
+status:
+  scope: >-
+    The five compared Solution declarations and their dependencies.
+    Challenge is a separately compiled statement with five deliberate holes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["ChatGPT/Codex", "Claude"]
+      framework: "Human-directed AEGIS mathematical development"
+      tool_setup: "Lean 4, Mathlib, exact arithmetic and source comparison."
+      prompting_notes: "The owner selected the five results and requested a stand-alone proof package with their transitive dependencies."
+    - method: "agent"
+      models: ["OpenAI Codex"]
+      framework: "Extraction and verification"
+      tool_setup: "Lean declaration dependencies, canonical statement layer, Lean kernel checks and export comparisons."
+      prompting_notes: "Keep the arithmetic and Walsh conclusions tied to one law. Preserve the two distinct eventual quantifiers."
+  notes: >-
+    Several sessions contributed to the antecedent development. A separate
+    extraction was made from the five AEGIS archives. Agent versions and
+    individual contributions to every earlier declaration are not known.
+fidelity:
+  divergences: >-
+    The prime cutoff U is eventually large for each sufficiently large r.
+    No polynomial threshold is supplied. The tolerance is strictly positive.
+    Walsh targets are determined by the arithmetic target. The sparse law and
+    the capped law can be different. The new public theorem names wrap the
+    original declarations. Only the mathematical proof bodies selected by
+    the five roots are used. ORIGINS.tsv identifies the source modules.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Local machine checks are documented separately. No independent human review, registry decision or priority finding is claimed."
+alignment:
+  namespace: "AegisSubmission"
+  statements:
+    - source: "Common capped law, exact anchor and uniform tracking after erasure"
+      lean: "AegisSubmission.h64_fixed"
+      module: "Solution"
+      status: "proved"
+    - source: "Exact zero mixture on at most 65 surviving primes"
+      lean: "AegisSubmission.h64_balance"
+      module: "Solution"
+      status: "proved"
+    - source: "Sharp divisor-sum constant 567"
+      lean: "AegisSubmission.bagua_optimal"
+      module: "Solution"
+      status: "proved"
+    - source: "Sharp quadratic constant 931840 for the totient Gram matrix"
+      lean: "AegisSubmission.bagua_gram_optimal"
+      module: "Solution"
+      status: "proved"
+    - source: "All deletion fractions below one half for finitely many distinct effective levels"
+      lean: "AegisSubmission.many_centres"
+      module: "Solution"
+      status: "proved"
+acknowledgements: >-
+  The Lean and Mathlib communities, the Formal Conjectures Authors and the
+  authors named in NOTICE. The AEGIS source notes credit Alpöge and collaborators
+  for specific analytic definitions and ideas.
